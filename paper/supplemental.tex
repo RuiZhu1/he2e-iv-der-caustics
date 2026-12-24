@@ -1,0 +1,538 @@
+\documentclass[aps,prl,onecolumn,superscriptaddress,amsmath,amssymb,floatfix,10pt,secnumarabic]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{orcidlink}
+
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+
+\title{Supplemental Material for ``Quantum-Orbit Caustics and the Generalized Two-Electron Lewenstein Cutoff Law in Double-Electron Recombination''}
+
+\author{Rui Zhu\texorpdfstring{\,}{}\orcidlink{0009-0001-9109-8618}}
+\email{rui.zhu@gtiit.edu.cn}
+\affiliation{Department of Physics, Guangdong Technion--Israel Institute of Technology, Shantou 515063, China}
+\affiliation{Technion--Israel Institute of Technology, Haifa 3200003, Israel}
+\affiliation{Guangdong Provincial Key Laboratory of Materials and Technologies for Energy Conversion, Guangdong Technion--Israel Institute of Technology, Shantou 515063, China}
+
+\author{Marcelo F. Ciappina\texorpdfstring{\,}{}\orcidlink{0000-0002-1123-6460}}
+\email[Author to whom correspondence should be addressed: ]{marcelo.ciappina@gtiit.edu.cn}
+\affiliation{Department of Physics, Guangdong Technion--Israel Institute of Technology, Shantou 515063, China}
+\affiliation{Technion--Israel Institute of Technology, Haifa 3200003, Israel}
+\affiliation{Guangdong Provincial Key Laboratory of Materials and Technologies for Energy Conversion, Guangdong Technion--Israel Institute of Technology, Shantou 515063, China}
+
+\date{\today}
+
+\maketitle
+
+\noindent This Supplemental Material provides complete analytical derivations, numerical convergence benchmarks, multi-species and multi-wavelength lookup tables, and the weak-ellipticity extension supporting the main Letter. Throughout we use Hartree atomic units ($\hbar = m_e = e = 4\pi\varepsilon_0 = 1$), with energy conversion $1\,\mathrm{Ha} = 27.211386245988\,$eV and atomic intensity unit $I_{\mathrm{a.u.}} = 3.5094452 \times 10^{16}\,\mathrm{W/cm}^2$. For reference helium at $\lambda = 400\,$nm, $\omega = 0.11390838\,\mathrm{a.u.}$ ($\hbar\omega = 3.0996\,$eV), optical period $T_0 = 2\pi/\omega = 55.1600\,\mathrm{a.u.}$, $I_{p1} = 24.5874\,$eV, $I_{p2} = 54.4178\,$eV, total double-ionization energy $I_0 = I_{p1} + I_{p2} = 79.0052\,$eV, and asymmetry $\eta_{\mathrm{He}} = I_{p2}/I_{p1} = 2.21324$. Note that the $I = 0.90\times 10^{15}\,\mathrm{W/cm}^2$ TDSE benchmark group uses peak field $E_0 = 0.16\,\mathrm{a.u.}$ ($I = 0.8984\times 10^{15}\,\mathrm{W/cm}^2$, $U_p = 13.422\,$eV), whereas exact nominal $I = 0.9000\times 10^{15}\,\mathrm{W/cm}^2$ in the multi-species survey gives $U_p = 13.446\,$eV.
+
+% =============================================================================
+\section{Exact Single-Electron SER Benchmark, Puiseux Series, and Uniform Airy Verification}
+\label{sec:s1}
+% =============================================================================
+
+In the single-electron strong-field approximation (1e-SFA)~\cite{Lewenstein1994PRA,Salieres2001Science,Amini2019RPP}, the harmonic dipole amplitude at photon energy $\Omega$ is
+\begin{equation}
+D_{1\mathrm{e}}(\Omega) \propto \int dt_r \int_{-\infty}^{t_r} dt_i \int dp\; g_{1\mathrm{e}}(p,t_i,t_r)\, e^{i\Phi_{1\mathrm{e}}(p,t_i,t_r;\Omega)},
+\label{eq:s1_d1e}
+\end{equation}
+with total phase $\Phi_{1\mathrm{e}} = \Omega t_r - S_{1\mathrm{e}}$ and quasiclassical action $S_{1\mathrm{e}} = \int_{t_i}^{t_r}[\frac{1}{2}(p+A_z(t))^2 + I_p]\,dt$. After integrating out the two transverse momentum components $\mathbf{p}_\perp$ in 3D, the continuum wavepacket-spreading and length-gauge ionization prefactor used in the uniform Airy vs.\ direct 2D Cauchy 1e-SFA benchmarks below is $g_{1\mathrm{e}}(t_i,t_r) = \tau^{-3/2} E_z(t_i)$ (or $\tau^{-1/2}E_z(t_i)$ in 1D), where $\tau = t_r - t_i$ is the excursion duration. Physical sub-barrier exponential tunneling attenuation requires $\operatorname{Im}\Phi_{1\mathrm{e}} > 0$ ($\operatorname{Im}S_{1\mathrm{e}} < 0$), placing physical birth saddles strictly in the upper half-plane $\operatorname{Im}t_i > 0$. Defining birth and return kinetic velocities $v_i = p + A_z(t_i)$ and $v_r = p + A_z(t_r)$, and instantaneous fields $E_i = E_z(t_i) = -\dot{A}_z(t_i)$ and $E_r = E_z(t_r)$, the saddle-point equations $\nabla\Phi_{1\mathrm{e}} = \mathbf{0}$ give
+\begin{equation}
+p_{\mathrm{st}} = -\frac{\mathcal{X}(t_r)-\mathcal{X}(t_i)}{\tau}, \qquad
+f_{1\mathrm{e}} \equiv \frac{1}{2}v_i^2 + I_p = 0, \qquad
+\Omega_{\mathrm{sp}} \equiv \frac{1}{2}v_r^2 + I_p = \Omega,
+\label{eq:s1_sp}
+\end{equation}
+where $\mathcal{X}(t) = \int^t A_z(t')\,dt'$ is the displacement primitive. Differentiating Eq.~\eqref{eq:s1_sp} yields the exact $3\times 3$ Hessian $H_{3\times 3} = \nabla^2\Phi_{1\mathrm{e}}$ in coordinates $(p,t_i,t_r)$ and its $2\times 2$ momentum-reduced Schur complement $S_{2\times 2}$:
+\begin{equation}
+H_{3\times 3} = \begin{pmatrix}
+-\tau & v_i & -v_r \\
+v_i & -v_i E_i & 0 \\
+-v_r & 0 & v_r E_r
+\end{pmatrix}, \qquad
+S_{2\times 2} = \begin{pmatrix}
+v_i(v_i/\tau - E_i) & -v_i v_r/\tau \\
+-v_i v_r/\tau & v_r(v_r/\tau + E_r)
+\end{pmatrix}.
+\label{eq:s1_h3}
+\end{equation}
+The reduced saddle-point Jacobian is $J_{2\times 2} = \mathrm{diag}(1,-1)S_{2\times 2}$, and expanding $\det S_{2\times 2}$ cancels the $v_i^2 v_r^2/\tau^2$ terms identically:
+\begin{equation}
+\det H_{3\times 3} = (-\tau)\det S_{2\times 2} = \tau\det J_{2\times 2} = \tau v_i v_r\,\mathcal{C}_{1\mathrm{e}}(t_i,t_r), \qquad
+\mathcal{C}_{1\mathrm{e}} \equiv \frac{v_r E_i - v_i E_r}{\tau} + E_i E_r = 0.
+\label{eq:s1_c1e}
+\end{equation}
+Factoring out $v_i v_r$ eliminates the trivial $I_p\to 0^+$ degeneracy of $\det J_{2\times 2}$. In a CW field $E_z(t)=E_0\cos(\omega t)$ ($\alpha=\omega t$, $r=I_p/U_p$), setting $v_i=0$ in $\mathcal{C}_{1\mathrm{e}}=0$ yields the exact classical return-maximization system $\cos\alpha_{r0} = (\sin\alpha_{r0}-\sin\alpha_{i0})/(\alpha_{r0}-\alpha_{i0})$ and $\cos\alpha_{r0}-\cos\alpha_{i0}+(\alpha_{r0}-\alpha_{i0})\sin\alpha_{i0}=0$. For the first return ($n=1$), this gives $\alpha_{i0} = 0.3134075475\,\mathrm{rad}$, $\alpha_{r0} = 4.3989814329\,\mathrm{rad}$, $\tau_0 = 4.0855738855\,\mathrm{rad}$, and $\kappa_1 = 2(\sin\alpha_{r0}-\sin\alpha_{i0})^2 = 3.1731365667$ (matching independent real trajectory shooting to $1.33\times 10^{-15}$). Higher return orders give $\kappa_2 = 1.542284$ ($F^{(n=2)}(0^+)=0.884032$) and $\kappa_3 = 2.404279$ ($F^{(n=3)}(0^+)=1.102124$).
+
+Differentiating $\Omega_c^{\mathrm{SER}}(I_p)$ along $f_{1\mathrm{e}}=0$, $\mathcal{C}_{1\mathrm{e}}=0$ eliminates $dt_r^*/dI_p$ via $d\Omega_{\mathrm{sp}}/dt_r = 0$, giving the exact all-$r$ envelope identity
+\begin{equation}
+\frac{d\Omega_c^{\mathrm{SER}}}{dI_p} = 1 + \frac{v_r}{\tau E_i - v_i}.
+\label{eq:s1_env}
+\end{equation}
+Expanding Eqs.~\eqref{eq:s1_sp}, \eqref{eq:s1_c1e}, and \eqref{eq:s1_env} in $\sqrt{r/2}$ (with Schwarz reflection symmetry under $i\sqrt{r}\mapsto -i\sqrt{r}$) yields the Puiseux expansion
+\begin{equation}
+\frac{\Omega_c^{\mathrm{SER}}(r)}{U_p} = \kappa_1 + c_2\,r + i c_3\,r^{3/2} + c_4\,r^2 + O(r^{5/2}),
+\label{eq:s1_puiseux}
+\end{equation}
+with exact analytical coefficients
+\begin{equation}
+c_2 = F_{\mathrm{SER}}(0^+) = 1 - \frac{\cos\alpha_{r0}}{\cos\alpha_{i0}} = 1.3240888201, \qquad
+c_3 = -\frac{\sqrt{2}}{3}\frac{\cos\alpha_{r0}\sin\alpha_{i0}}{\cos^3\alpha_{i0}} = +0.0520486629,
+\label{eq:s1_coeffs}
+\end{equation}
+and $c_4 = (dF_{\mathrm{SER}}/dr)|_{0^+} = -0.038556$. Because $|\cos\alpha_{i,c}|$ grows with $\operatorname{Im}\alpha_{i,c}$, $F_{\mathrm{SER}}(r) \equiv [\operatorname{Re}(\Omega_c^{\mathrm{SER}})/U_p - \kappa_1]/r$ decreases monotonically from $1.3241$ at $r\to 0^+$ to $1.2922$ at $r=1.0$ and $1.2254$ at $r=5.0$, as verified in Fig.~\ref{fig:s1}(a)--(c). Four-point finite-difference checks across $r\in[0.01,5.0]$ verify the analytical 3D gradient, $3\times 3$ Hessian, $2\times 2$ Schur Hessian, and Schur determinant identity to within $3.26\times 10^{-11}$, $2.57\times 10^{-11}$, $1.27\times 10^{-11}$, and $6.92\times 10^{-14}$, respectively.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/figS1_ser_benchmark.pdf}
+\caption{Exact single-electron (1e) SER caustic benchmark and Puiseux asymptotics. (a) Effective Lewenstein coefficient $F_{\mathrm{SER}}(r)$ across $r=I_p/U_p\in[10^{-4},5.0]$ compared with the analytical limit $F_{\mathrm{SER}}(0^+)=1.3241$ (red dashed) and the three helium 3D single-active-electron (SAE) benchmark ratios (orange circles). (b) Complex caustic birth and return laser phases versus $r$. (c) Small-$r$ Puiseux verification: $|F_{\mathrm{SER}}(r)-F_{\mathrm{SER}}(0^+)|$ (navy) matches $|c_4|r$ and $\operatorname{Im}(\Omega_c^{\mathrm{SER}})/U_p$ (red) matches $c_3 r^{3/2}$ across five decades of $r$. (d) Confrontation of exact CW caustic $\operatorname{Re}\Omega_c^{\mathrm{SER}}$ (navy line), uniform Airy peak (green triangles), and classical limit $3.1731\,U_p+I_p$ (gray dashed) against 3D Tong--Lin SAE TDSE (red circles) and 1D+1D helium SER TDSE (amber open diamonds) at $\lambda=400\,$nm.}
+\label{fig:s1}
+\end{figure*}
+
+Globally across the caustic, the Chester--Friedman--Ursell (CFU) uniform Airy expansion~\cite{Chester1957PCPS,Faria2002PRA} for coalescing short ($S$) and long ($L$) saddles with actions $\Phi_S,\Phi_L$ and weights $A_S,A_L$ reads
+\begin{equation}
+D_{\mathrm{CFU}}(\Omega) = \pi\sqrt{2}\,e^{i\bar{\Phi}}\!\left[(A_S+A_L)(-\zeta)^{1/4}\operatorname{Ai}(\zeta) + i(A_S-A_L)(-\zeta)^{-1/4}\operatorname{Ai}'(\zeta)\right],
+\label{eq:s1_cfu}
+\end{equation}
+where $\bar{\Phi}=(\Phi_S+\Phi_L)/2$ and $\frac{4}{3}(-\zeta)^{3/2}=\Phi_S-\Phi_L$. Near the fold, $\zeta\simeq (\Omega-\Omega_c^{\mathrm{SER}})/\Delta_{\mathrm{Ai}}^{1\mathrm{e}}$ with Airy energy width $\Delta_{\mathrm{Ai}}^{1\mathrm{e}} = (-\frac{1}{2}\mathcal{E}''_{1\mathrm{e}}(t_{r,c}))^{1/3}$ ($\mathcal{E}_{1\mathrm{e}}(t_r) \equiv \frac{1}{2}v_r^2 + I_p$), placing the last diffraction maximum at $\operatorname{Re}\Omega_c - 1.0188\,\Delta_{\mathrm{Ai}}^{1\mathrm{e}}$ and the half-maximum at $\operatorname{Re}\Omega_c - 0.092\,\Delta_{\mathrm{Ai}}^{1\mathrm{e}}$.
+
+Throughout this Letter and Supplemental Material, cutoffs from TDSE spectra (and the ``Airy knee'' benchmark column in Table~\ref{tab:s1}(b)) are extracted with a single unified two-line log-power knee algorithm: the Hann$^2$-windowed dipole-acceleration power spectrum $S(\Omega)$~\cite{Burnett1992PRA} is normalized to its SER plateau peak, Gaussian-smoothed across $\sigma \in \{1.5, 2.0, 2.5\}\,$eV, converted to $\log_{10} S(\Omega)$, and fit by a continuous two-segment piecewise-linear model $c_0 + c_1\min(\Omega-\Omega_k,0) + c_2\max(\Omega-\Omega_k,0)$ (requiring a cutoff slope drop $c_2 \le c_1 - 0.020\,\mathrm{eV}^{-1}$) over a $3\times 3$ ensemble of smoothing widths and lower window bounds (with upper bound capped at the $3\times 10^{-15}$ numerical floor), reporting the ensemble mean and half-spread/standard-deviation uncertainty. Because $\log_{10}|\operatorname{Ai}(\zeta)|^2$ bends smoothly over width $\Delta_{\mathrm{Ai}}$ from its nearly horizontal plateau tangent near the Airy peak into a steep concave-downward tail ($-\frac{4}{3}\zeta^{3/2}$), intersecting the plateau and far-tail linear segments over a $+1.5\,U_p$ tail places the 1e Airy knee slightly above $\operatorname{Re}\Omega_c^{\mathrm{SER}}$ at $I=1.50$ and $2.00\times 10^{15}\,\mathrm{W/cm}^2$ (Table~\ref{tab:s1}(b); see Sec.~\ref{sec:s5} for the corresponding two-electron Airy knee calibration).
+
+Table~\ref{tab:s1} and Fig.~\ref{fig:s1}(d) confront Eq.~\eqref{eq:s1_cfu} against direct 2D Cauchy-deformed 1e-SFA quadrature (median magnitude error $0.73\%\text{--}2.46\%$), 3D Tong--Lin SAE helium TDSE~\cite{Tong2005JPB} ($I_{p,\mathrm{SAE}}=24.687\,$eV on radial spacing $\Delta r=0.16\,\mathrm{a.u.}$, 8-cycle $\sin^2$ pulse), and 1D+1D helium SER TDSE. At every intensity, both 3D SAE ($+4.35$ to $+9.16\,$eV above classical) and 1D+1D SER TDSE ($+2.61$ to $+7.35\,$eV above classical) confirm the quantum-orbit Lewenstein extension and track $\operatorname{Re}\Omega_c^{\mathrm{SER}}$ within $-2.38$ to $+1.83\,$eV (3D SAE) and $-2.77$ to $+0.23\,$eV (1D+1D for $I\le 2.25\times 10^{15}\,\mathrm{W/cm}^2$; dipping to $-4.89\,$eV at $I=3.00\times 10^{15}\,\mathrm{W/cm}^2$ under $88\%$ ground-state depletion).
+
+\begin{table*}[t]
+\caption{Gate benchmark for 1e SER in helium: uniform 1e CFU Airy versus direct 2D Cauchy 1e-SFA quadrature (top) and 400~nm 3D Tong--Lin SAE TDSE and 1D+1D helium SER TDSE cutoffs (bottom; all energies in eV).}
+\label{tab:s1}
+\setlength{\tabcolsep}{3.5pt}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+\multicolumn{8}{c}{(a) Uniform 1e CFU Airy versus direct 2D Cauchy 1e-SFA quadrature} \\
+Case ($I$ in $10^{15}\,\mathrm{W/cm}^2$) & $U_p$ & $r$ & $\operatorname{Re}\Omega_c$ & $\Delta_{\mathrm{Ai}}^{1\mathrm{e}}$ & Airy peak & Mag.\ err. & Cplx.\ err. \\
+\colrule
+He $400\,$nm, $I=0.90$ & $13.42$ & $1.832$ & $73.88$ & $6.61$ & $67.17$ & $2.46\%$ & $3.47\%$ \\
+He $400\,$nm, $I=1.50$ & $22.41$ & $1.097$ & $102.82$ & $7.78$ & $94.97$ & $1.03\%$ & $1.80\%$ \\
+He $400\,$nm, $I=2.00$ & $29.88$ & $0.823$ & $126.70$ & $8.55$ & $117.74$ & $1.19\%$ & $1.64\%$ \\
+He $800\,$nm, $I=0.50$ & $29.88$ & $0.823$ & $126.70$ & $5.38$ & $120.73$ & $0.73\%$ & $0.92\%$ \\
+\colrule
+\multicolumn{8}{c}{(b) 400~nm helium SER cutoff confrontation: 3D Tong--Lin SAE TDSE (grid $I_p=24.69\,$eV) and 1D+1D He SER TDSE} \\
+$I$ ($10^{15}\,\mathrm{W/cm}^2$) & $U_p$ & Classical & $\operatorname{Re}\Omega_c$ (phys/SAE) & Airy knee & 3D SAE TDSE & 1D+1D TDSE & 3D $-$ Caust. \\
+\colrule
+$0.90$ & $13.42$ & $67.18$ & $73.88 / 74.00$ & $73.57$ & $71.62 \pm 0.68$ & $72.48 \pm 0.55$ & $-2.38$ \\
+$1.50$ & $22.41$ & $95.70$ & $102.82 / 102.94$ & $104.88$ & $103.50 \pm 0.50$ & $103.04 \pm 0.46$ & $+0.56$ \\
+$2.00$ & $29.88$ & $119.40$ & $126.70 / 126.83$ & $130.56$ & $128.66 \pm 0.30$ & $124.52 \pm 0.47$ & $+1.83$ \\
+$2.25$ & $33.61$ & $131.25$ & $138.62$ / --- & --- & --- & $135.85 \pm 0.86$ & --- \\
+$3.00$ & $44.82$ & $166.80$ & $174.31$ / --- & --- & --- & $169.41 \pm 0.62$ & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+% =============================================================================
+\section{Complete 5D-to-3D Schur-Complement Derivation, Dyson Ordering, and Formal Proof Summary}
+\label{sec:s2}
+% =============================================================================
+
+\emph{Reduction from 9D (3D+3D) to 5D and 5D-to-3D Schur-complement factorization.}---In three spatial dimensions, the linearly polarized 2e-SFA amplitude is a nine-dimensional integral over six canonical momentum components $(\mathbf{p}_1, \mathbf{p}_2)$ and three complex times $(t_1, t_2, t_r)$. Because the transverse kinetic phase $-\frac{1}{2}\sum_{j=1}^2 \tau_j |\mathbf{p}_{j\perp}|^2$ decouples quadratically from the longitudinal coordinates $(p_{1z}, p_{2z}, t_1, t_2, t_r)$ around $\mathbf{p}_{j\perp,\mathrm{st}} = \mathbf{0}$, Gaussian integration over $(\mathbf{p}_{1\perp}, \mathbf{p}_{2\perp})$ multiplies $\det H_{9\times 9}$ by the strictly nonvanishing factor $\tau_1^2 \tau_2^2$---leaving the caustic condition $\mathcal{C}_{2\mathrm{e}} = 0$ identical in 1D+1D and 3D+3D---while inserting the 3D transverse wavepacket-spreading amplitude factor $(\tau_1\tau_2)^{-1}$ (yielding overall continuum spreading $(\tau_1\tau_2)^{-3/2}$ in 3D versus $(\tau_1\tau_2)^{-1/2}$ in 1D). Physically, single-photon DER requires electron--electron correlation in the two-electron ground-state/recombination vertex because the one-body dipole operator $\hat{z}_1+\hat{z}_2$ cannot connect a doubly excited continuum product state to an uncorrelated product ground state (matching the vanishing DER plateau at $\lambda_{ee}=0$ in Fig.~3(a) of the main Letter). Absorbing the smooth correlation recombination vertex into the overall normalization, our uniform 2e CFU Airy vs.\ direct 3D Cauchy 2e-SFA benchmarks (Sec.~\ref{sec:s4}) evaluate the factorized 3D-spread prefactor $g_{2\mathrm{e}}(t_1,t_2,t_r) = \tau_1^{-3/2}E_z(t_1)\,\tau_2^{-3/2}E_z(t_2)$.
+
+Differentiating the exact 5D DER phase $\Phi_{2\mathrm{e}}$ [Eq.~(2) of the main Letter] with respect to $(p_1, p_2, t_1, t_2, t_r)$ yields the symmetric $5\times 5$ Hessian in block form:
+\begin{equation}
+H_{5\times 5} = \begin{pmatrix} A & B \\ B^T & D \end{pmatrix} =
+\begin{pmatrix}
+-\tau_1 & 0 & v_{1,b} & 0 & -v_{1,r} \\
+0 & -\tau_2 & 0 & v_{2,b} & -v_{2,r} \\
+v_{1,b} & 0 & -v_{1,b} E_1 & 0 & 0 \\
+0 & v_{2,b} & 0 & -v_{2,b} E_2 & 0 \\
+-v_{1,r} & -v_{2,r} & 0 & 0 & (v_{1,r}+v_{2,r})E_r
+\end{pmatrix}.
+\label{eq:s2_h5}
+\end{equation}
+For any $\tau_1,\tau_2 \neq 0$, $A = \mathrm{diag}(-\tau_1,-\tau_2)$ is invertible with $\det A = \tau_1\tau_2$, and block Gauss--Schur elimination
+\begin{equation}
+\begin{pmatrix} I_2 & 0 \\ -B^T A^{-1} & I_3 \end{pmatrix}
+\begin{pmatrix} A & B \\ B^T & D \end{pmatrix} =
+\begin{pmatrix} A & B \\ 0 & S_{3\times 3} \end{pmatrix}
+\label{eq:s2_gauss}
+\end{equation}
+gives the exact $3\times 3$ momentum-reduced time Hessian $S_{3\times 3} = D - B^T A^{-1} B$ and saddle-point Jacobian $J_{3\times 3} = \mathrm{diag}(1,1,-1)S_{3\times 3}$:
+\begin{equation}
+S_{3\times 3} = \begin{pmatrix}
+v_{1,b} a_1 & 0 & -c_1 \\
+0 & v_{2,b} a_2 & -c_2 \\
+-c_1 & -c_2 & v_{1,r}b_1 + v_{2,r}b_2
+\end{pmatrix}, \qquad
+a_j = \frac{v_{j,b}}{\tau_j} - E_j, \quad
+b_j = \frac{v_{j,r}}{\tau_j} + E_r, \quad
+c_j = \frac{v_{j,b} v_{j,r}}{\tau_j}.
+\label{eq:s2_s3}
+\end{equation}
+Expanding $\det S_{3\times 3}$ by cofactors immediately gives the exact additive factorization into the two single-electron $2\times 2$ Schur determinants:
+\begin{equation}
+\det S_{3\times 3} = v_{2,b}a_2 \det S_{2\times 2}^{(1)} + v_{1,b}a_1 \det S_{2\times 2}^{(2)} = -v_{1,b}v_{2,b}\,\mathcal{C}_{2\mathrm{e}}, \qquad
+\det H_{5\times 5} = -\tau_1\tau_2 v_{1,b}v_{2,b}\,\mathcal{C}_{2\mathrm{e}},
+\label{eq:s2_det}
+\end{equation}
+where $\mathcal{C}_{2\mathrm{e}} = a_2 v_{1,r}\mathcal{C}_{1\mathrm{e}}^{(1)} + a_1 v_{2,r}\mathcal{C}_{1\mathrm{e}}^{(2)}$. Four-point finite-difference verification across five $(r_1,r_2,\text{family})$ configurations gives maximum absolute errors $4.18\times 10^{-12}$ ($\nabla\Phi_{2\mathrm{e}}$), $6.54\times 10^{-12}$ ($H_{5\times 5}$), $5.85\times 10^{-12}$ ($S_{3\times 3}$), and $7.03\times 10^{-13}$ ($J_{3\times 3}$), with Schur determinant relative error $\le 4.24\times 10^{-16}$, factorization error $\le 1.17\times 10^{-14}$, and root-tolerance convergence from $10^{-10}$ to $10^{-14}$ within $8.33\times 10^{-17}\,U_p$.
+
+\emph{Dyson causal ordering and exchange symmetry.}---In staggered families $(1+2)$ and $(1+3)$, the two electrons are released one half-cycle or one full cycle apart, so Dyson causal ordering $\operatorname{Re}t_1 < \operatorname{Re}t_2 < \operatorname{Re}t_r$ uniquely assigns $I_{p1}$ to earlier-born electron 1 (executing its $n$-th return, $n=2,3$) and $I_{p2}$ to later-born electron 2 (executing its first return). In the same-half-cycle $(1+1)$ family with $\eta > 1$, both electrons tunnel within the same field crest with large overlapping imaginary tunneling times ($\operatorname{Im}\alpha_j \sim 0.5\text{--}0.8 \gg |\operatorname{Re}(\alpha_1-\alpha_2)|\sim 0.01\text{--}0.05$). Because the larger binding energy $I_{p2}$ pulls electron 2 slightly closer to the field crest ($\operatorname{Re}\alpha_2 \lesssim \operatorname{Re}\alpha_1$), the $(1+1)$ saddle crosses just across the real-part boundary $\operatorname{Re}t_1 = \operatorname{Re}t_2$ into the quasi-simultaneous domain; under complex-time steepest-descent deformation of the nested Dyson integral, the entire Volkov integrand smoothly retains this $(1+1)$ saddle, which corresponds physically to correlated double tunneling invariant under $(1\leftrightarrow 2, I_{p1}\leftrightarrow I_{p2})$ exchange of the action (and contributes zero ionic screening interval in the post-tunneling eikonal perturbation of Sec.~\ref{sec:s5}). At $\eta = 1$, $S_{3\times 3}$ possesses the exact antisymmetric eigenvector $(1,-1,0)^T$ with nonzero eigenvalue $v_i a$, confirming $\operatorname{rank} S_{3\times 3}=2$ (corank-1 fold) even at complete degeneracy.
+
+\emph{Small-$(r_1,r_2)$ Puiseux expansion, $c_{3,j}$ coefficients, and return-phase shifts.}---In CW dimensionless variables $\alpha_j = \omega t_j$, $\alpha_r = \omega t_r$, $\tau_j = \alpha_r - \alpha_j$, $k_j = -(\cos\alpha_r - \cos\alpha_j)/\tau_j$, and dimensionless velocities $u_{j,b} = k_j - \sin\alpha_j$, $u_{j,r} = k_j - \sin\alpha_r$, expanding $\mathcal{C}_{1\mathrm{e}}^{(j)}/a_j$ around $u_{j,b}=0$ shows that $\partial_{\alpha_j}(u_{j,r}\mathcal{C}_{1\mathrm{e}}^{(j)}/a_j)|_{0}=0$ identically. Consequently, the $O(\sqrt{r_j})$ imaginary birth shifts $\delta\alpha_j^{(1)} = +i\sqrt{r_j/2}/|\cos\alpha_{j0}|$ produce zero $O(\sqrt{r})$ shift in the shared return phase $\alpha_{r,c}$. Integrating Eq.~(5) of the main Letter through $O(r^{3/2})$ yields the two-electron Puiseux expansion
+\begin{align}
+\frac{\Omega_c^{(n_1+n_2)}(r_1,r_2)}{U_p} &= \kappa_{n_1+n_2} + F_1(0^+)\,r_1 + F_2(0^+)\,r_2 + i\big(c_{3,1}\,r_1^{3/2} + c_{3,2}\,r_2^{3/2}\big) + O(r^2), \nonumber \\
+c_{3,j}^{(n_1+n_2)} &= \frac{\sqrt{2}}{3}\frac{u_{j,r0}\sin\alpha_{j0}}{\tau_{j0}\cos^2\alpha_{j0}\,|\cos\alpha_{j0}|},
+\label{eq:s2_puiseux2e}
+\end{align}
+which defines the imaginary Puiseux tunneling coefficients $c_{3,1}$ and $c_{3,2}$ reported in Table~I(a) of the main Letter. Notably, in $(1+2)$ electron~1 tunnels just after the opposite-polarity crest ($\alpha_{1,0} = -3.039\,\mathrm{rad}$, $\sin\alpha_{1,0} = -0.102 < 0$) while $u_{1,r0} > 0$, reversing the sign of $\dot{E}_z(t_{1,0})$ and producing $c_{3,1}^{(1+2)} = -0.0057 < 0$ (while total $\operatorname{Im}\Omega_c^{(1+2)} > 0$ remains dominated by $c_{3,2} r_2^{3/2}$). The leading return-phase shift is strictly linear: $\delta\alpha_{r,c}^{(n_1+n_2)} = \chi_1 r_1 + \chi_2 r_2 + O(r^{3/2})$ with $(\chi_1,\chi_2) = (-0.01621, -0.01621)\,\mathrm{rad}$ for $(1+1)$, $(-0.000282, -0.01883)\,\mathrm{rad}$ for $(1+2)$, and $(-0.000234, -0.01706)\,\mathrm{rad}$ for $(1+3)$. Thus finite binding pulls recombination earlier in all three families, and in staggered families the return-time shift is $>98\%$ governed by later-born electron 2.
+
+\emph{Machine-verified formal proofs.}---To eliminate algebraic slip risks across the five-dimensional reduction and envelope theorems, we formalized and mechanically verified seven core identities in the Lean~4 interactive theorem prover over arbitrary fields of characteristic zero, with zero unproven assumptions and zero custom axioms: (i) the 1e $3\times 3 \leftrightarrow 2\times 2$ Schur-complement factorization and singularity-free $\mathcal{C}_{1\mathrm{e}}$ equivalence; (ii) the 2e $5\times 5 \leftrightarrow 3\times 3$ matrix-level block Gauss--Schur elimination (verified entry-by-entry across all 25 matrix entries), recursive cofactor determinant factorization, additive 1e decomposition, and smooth classical limit of $\mathcal{C}_{2\mathrm{e}}$; (iii) the exact symmetric $(1+1)=2\,\mathrm{SER}$ caustic lifting and corank-1 antisymmetric eigenvector theorem; (iv) the exact all-$(r_1,r_2)$ marginal Lewenstein envelope identity Eq.~(5) of the main Letter; (v) the 5D envelope cancellation and kinetic-action reduction for the dipole-phase slope $\alpha_I$ (Sec.~\ref{sec:s3}); (vi) the exact quadratic completion identity underpinning the Two-Airy Desynchronization Theorem (Sec.~\ref{sec:s4}); and (vii) the exact zero-DC net electric-field area of integer-cycle $\sin^2$ pulses for all $N_c \ge 2$ together with the sharp $N_c=1$ nonzero counterexample $-E_0 T_p/4$ (Sec.~\ref{sec:s5}). Concrete rational-number witnesses were additionally verified to certify non-vacuity of all algebraic structures.
+
+% =============================================================================
+\section{Multi-Species and Multi-Wavelength Lookup Tables and Dipole-Phase Slope \texorpdfstring{$\alpha_I$}{alpha\_I}}
+\label{sec:s3}
+% =============================================================================
+
+For macroscopic phase matching and quantum-path discrimination~\cite{Salieres2001Science,Kopold2000OC}, the two-electron dipole-phase intensity slope at fixed photon energy $\Omega$ is defined by $\alpha_I(\Omega;I) \equiv -d\operatorname{Re}[\Phi_{2\mathrm{e}}(\mathbf{q}^*(I);\Omega,I)]/dI$. Because $\nabla_{\mathbf{q}}\Phi_{2\mathrm{e}}|_{\mathbf{q}^*}=\mathbf{0}$, all five implicit derivatives $d\mathbf{q}^*/dI$ cancel identically (envelope theorem), leaving $\alpha_I = \operatorname{Re}(\partial S_{2\mathrm{e}}/\partial I)|_{\mathbf{q}^*}$. Using $\partial A_z/\partial I = A_z/(2I)$ together with the exact return condition $p_j^*\int_{t_j^*}^{t_r^*}(p_j^* + A_z(t))\,dt = 0$ replaces $(p_j^*+A_z)A_z$ by $(p_j^*+A_z)^2$ inside the action integral:
+\begin{equation}
+\alpha_I(\Omega;I) = \frac{1}{2I}\sum_{j=1}^2 \operatorname{Re}\!\int_{t_j^*}^{t_r^*} \big(p_j^* + A_z(t)\big)^2 dt = \frac{1}{4\omega^3 I_{\mathrm{a.u.}}}\operatorname{Re}\!\left[\mathcal{K}(\alpha_1^*,\alpha_r^*) + \mathcal{K}(\alpha_2^*,\alpha_r^*)\right],
+\label{eq:s3_alphaI}
+\end{equation}
+where for a CW field the dimensionless kinetic action integral evaluates in closed form to
+\begin{equation}
+\mathcal{K}_{\mathrm{CW}}(a,b) = (2k^2 + 1)(b-a) + 4k(\cos b - \cos a) - \frac{1}{2}(\sin 2b - \sin 2a), \qquad k = -\frac{\cos b - \cos a}{b-a}.
+\label{eq:s3_kcw}
+\end{equation}
+Centered finite-difference checks in helium at $400\,$nm, $I=2.00\times 10^{15}\,\mathrm{W/cm}^2$ confirm Eq.~\eqref{eq:s3_alphaI} to relative errors $6.37\times 10^{-9}$ ($1+1$ at $268.7\,$eV, $\alpha_I = 0.182\times 10^{-13}\,\mathrm{cm}^2/\mathrm{W}$), $1.39\times 10^{-9}$ ($1+2$ at $210.0\,$eV, $\alpha_I = 0.421\times 10^{-13}\,\mathrm{cm}^2/\mathrm{W}$), and $1.55\times 10^{-9}$ ($1+3$ at $240.0\,$eV, $\alpha_I = 0.559\times 10^{-13}\,\mathrm{cm}^2/\mathrm{W}$). Because the kinetic action grows linearly with excursion time, staggered $(1+3)$ trajectories exhibit roughly threefold larger dipole-phase slopes than same-half-cycle $(1+1)$ trajectories, scaling steeply as $\lambda^3$ with driving wavelength.
+
+Table~\ref{tab:s2} provides reference DER caustic energies, effective Lewenstein coefficients $F_{\mathrm{eff}}$, and short-trajectory dipole-phase slopes $\alpha_I$ (evaluated at $85\%$ of each branch's plateau span above $I_0$) across five real two-electron atomic species (He, Ne, Ar, Be, Mg~\cite{NIST_ASD}) and three driving wavelengths ($400$, $600$, and $800\,$nm), with the wavelength scaling of $\operatorname{Re}\Omega_c^{(1+3)}$ displayed in Fig.~\ref{fig:s2}(a).
+
+\begin{table*}[t]
+\caption{Multi-species and multi-wavelength CW two-electron DER caustic lookup table for He ($I_{p1}/I_{p2}=24.59/54.42\,$eV, $\eta=2.213$), Ne ($21.56/40.96\,$eV, $\eta=1.900$), Ar ($15.76/27.63\,$eV, $\eta=1.753$), Be ($9.32/18.21\,$eV, $\eta=1.953$), and Mg ($7.65/15.04\,$eV, $\eta=1.966$)~\cite{NIST_ASD}. Caustic energies are in eV; dipole-phase slopes $\alpha_I$ (evaluated on the short branch at $85\%$ of plateau span) are in $10^{-13}\,\mathrm{cm}^2/\mathrm{W}$.}
+\label{tab:s2}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+Species & $\lambda$ (nm) & $I$ ($10^{15}\,\mathrm{W/cm}^2$) & $U_p$ (eV) & $r_1$ & $\operatorname{Re}\Omega_c$: $1{+}2 / 1{+}3 / 1{+}1$ & $F_{\mathrm{eff}}$: $1{+}2 / 1{+}3 / 1{+}1$ & $\alpha_I$: $1{+}2 / 1{+}3 / 1{+}1$ \\
+\colrule
+He & $400$ & $1.50$ & $22.41$ & $1.097$ & $195.13 / 218.89 / 242.56$ & $1.1429 / 1.2022 / 1.2701$ & $0.413 / 0.541 / 0.152$ \\
+He & $600$ & $1.50$ & $50.42$ & $0.488$ & $327.44 / 375.33 / 422.33$ & $1.1590 / 1.2219 / 1.2953$ & $1.418 / 1.854 / 0.555$ \\
+He & $800$ & $1.50$ & $89.64$ & $0.274$ & $511.49 / 592.87 / 672.10$ & $1.1665 / 1.2309 / 1.3066$ & $3.383 / 4.419 / 1.352$ \\
+Ne & $400$ & $1.00$ & $14.94$ & $1.443$ & $140.47 / 157.18 / 173.88$ & $1.1289 / 1.1927 / 1.2645$ & $0.411 / 0.539 / 0.148$ \\
+Ne & $600$ & $1.00$ & $33.61$ & $0.642$ & $228.81 / 261.72 / 294.11$ & $1.1445 / 1.2133 / 1.2920$ & $1.415 / 1.851 / 0.548$ \\
+Ne & $800$ & $1.00$ & $59.76$ & $0.361$ & $351.58 / 406.88 / 460.81$ & $1.1519 / 1.2228 / 1.3045$ & $3.380 / 4.415 / 1.343$ \\
+Ar & $400$ & $0.30$ & $4.48$ & $3.516$ & $68.84 / 75.18 / 81.59$ & $1.1034 / 1.1615 / 1.2248$ & $0.396 / 0.520 / 0.117$ \\
+Ar & $600$ & $0.30$ & $10.08$ & $1.563$ & $95.90 / 107.37 / 118.84$ & $1.1230 / 1.1896 / 1.2640$ & $1.389 / 1.820 / 0.497$ \\
+Ar & $800$ & $0.30$ & $17.93$ & $0.879$ & $133.07 / 151.40 / 169.53$ & $1.1340 / 1.2048 / 1.2849$ & $3.341 / 4.371 / 1.270$ \\
+Be & $400$ & $0.05$ & $0.75$ & $12.48$ & $32.99 / 34.69 / 36.37$ & $1.0713 / 1.1099 / 1.1489$ & $0.327 / 0.437 / {-0.010}$ \\
+Be & $600$ & $0.05$ & $1.68$ & $5.547$ & $37.98 / 40.75 / 43.56$ & $1.0938 / 1.1426 / 1.1946$ & $1.269 / 1.678 / 0.280$ \\
+Be & $800$ & $0.05$ & $2.99$ & $3.120$ & $44.54 / 48.62 / 52.73$ & $1.1102 / 1.1657 / 1.2265$ & $3.166 / 4.168 / 0.960$ \\
+Mg & $400$ & $0.03$ & $0.45$ & $17.06$ & $26.22 / 27.38 / 28.52$ & $1.0635 / 1.0980 / 1.1320$ & $0.298 / 0.401 / {-0.064}$ \\
+Mg & $600$ & $0.03$ & $1.01$ & $7.582$ & $29.33 / 31.20 / 33.08$ & $1.0850 / 1.1297 / 1.1765$ & $1.216 / 1.613 / 0.180$ \\
+Mg & $800$ & $0.03$ & $1.79$ & $4.265$ & $33.37 / 36.07 / 38.80$ & $1.1015 / 1.1532 / 1.2092$ & $3.088 / 4.074 / 0.815$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/figS2_species_and_conv.pdf}
+\caption{Multi-species wavelength scaling and 1D+1D TDSE spatial-box convergence. (a) Wavelength scaling ($\lambda=400, 600, 800\,$nm) of the CW $(1+3)$ DER caustic energy $\operatorname{Re}\Omega_c^{(1+3)}$ across He ($I=1.50$), Ne ($1.00$), Ar ($0.30$), Be ($0.05$), and Mg ($0.03 \times 10^{15}\,\mathrm{W/cm}^2$). (b) Box half-width $X_{\max}$ convergence of 1D+1D helium TDSE SER and DER cutoffs at $\lambda=400\,$nm, $I=0.90\times 10^{15}\,\mathrm{W/cm}^2$ (8-cycle $\sin^2$ pulse, $\Delta x=0.25\,\mathrm{a.u.}$, $\Delta t=0.04\,\mathrm{a.u.}$), plotted relative to the $X_{\max}=130\,\mathrm{a.u.}$ reference.}
+\label{fig:s2}
+\end{figure*}
+
+% =============================================================================
+\section{Four-Branch Catastrophe Unfolding, Two-Airy Desynchronization, and 6D Convolution}
+\label{sec:s4}
+% =============================================================================
+
+Introducing two return times $(t_{r1},t_{r2})$ coupled by the Gaussian temporal correlation kernel $K_{ee}(t_{r1}-t_{r2}) = (\sqrt{2\pi}\sigma_t)^{-1}\exp[-(t_{r1}-t_{r2})^2/(2\sigma_t^2)]$ yields the 6D reduced amplitude
+\begin{align}
+D_{2\mathrm{e}}(\Omega;\sigma_t) &= \iint dt_{r1}\,dt_{r2}\,K_{ee}(t_{r1}-t_{r2})\,e^{i\Omega(t_{r1}+t_{r2})/2} d_1(t_{r1}) d_2(t_{r2}) \nonumber \\
+&= \frac{1}{2\pi}\int_{-\infty}^{\infty} d\Omega_1\,\exp\!\left[-\frac{\sigma_t^2}{8}(2\Omega_1-\Omega)^2\right] D_1(\Omega_1) D_2(\Omega-\Omega_1).
+\label{eq:s4_conv}
+\end{align}
+Writing $\lambda = i/\sigma_t^2$, $d_j(t_{rj})\propto e^{-i\widetilde{S}_j(t_{rj})}$, and single-electron recombination energy $\mathcal{E}_j(t_{rj}) \equiv \partial\widetilde{S}_j/\partial t_{rj}$, the 6D phase is $\Psi_{6\mathrm{D}} = \frac{\Omega}{2}(t_{r1}+t_{r2}) - \widetilde{S}_1(t_{r1}) - \widetilde{S}_2(t_{r2}) + \frac{\lambda}{2}(t_{r1}-t_{r2})^2$, giving the coupled saddle-point equations $\mathcal{E}_1(t_{r1}) - \lambda(t_{r1}-t_{r2}) = \Omega/2$ and $\mathcal{E}_2(t_{r2}) + \lambda(t_{r1}-t_{r2}) = \Omega/2$ and $2\times 2$ Hessian determinant
+\begin{equation}
+\det H_{2\times 2}^{(6\mathrm{D})} = \mathcal{E}'_1(t_{r1})\mathcal{E}'_2(t_{r2}) - \lambda\big[\mathcal{E}'_1(t_{r1}) + \mathcal{E}'_2(t_{r2})\big] = 0.
+\label{eq:s4_hess}
+\end{equation}
+Under the midpoint Fourier kernel Eq.~\eqref{eq:s4_conv}, the $\sigma_t\to\infty$ ($\lambda\to 0$) limit enforces $\Omega_1 = \Omega_2 = \Omega/2$, unfolding the spectrum into two separate single-electron fold thresholds $\Omega = 2\Omega_{c,1}$ and $\Omega = 2\Omega_{c,2}$ whenever $\Omega_{c,1}\neq \Omega_{c,2}$, which coalesce into a single codimension-2 double-fold corner ($A_{2}\times A_{2}$) only at the symmetric degeneracy $\Omega_{c,1}=\Omega_{c,2}$ ($\eta=1$ in $(1+1)$). On the simultaneous diagonal $t_{r1}=t_{r2}=t_r$, the sector-crossing energy $\Omega_\times^{(1)} \equiv \Omega_{\mathrm{sp}}(t_{r,c}^{(1)})$ plotted in Fig.~2(a) of the main Letter marks the exact threshold where electron~1 passes its individual fold $\mathcal{E}'_1(t_{r,c}^{(1)})=0$, separating the mixed $S_1 L_2$ and $L_1 L_2$ sectors. Physically, the atomic recombination overlap radius $R_0 \sim 1\,\mathrm{a.u.}$ and return velocity $v_r \gtrsim 2\,\mathrm{a.u.}$ in helium set a short temporal coincidence scale $\sigma_t^{\mathrm{phys}} \sim R_0/v_r \lesssim 0.5\,\mathrm{a.u.}$, placing real atomic DER firmly in the simultaneous $\sigma_t \to 0^+$ regime.
+
+Expanding each electron's recombination energy around its individual fold caustic as $\mathcal{E}_j(t_{rj}) \simeq \Omega_{c,j} - \Delta_j^3(t_{rj}-t_{r,c}^{(j)})^2$ ($\Delta_j^3 = -\frac{1}{2}\mathcal{E}''_j(t_{r,c}^{(j)})$) produces two coupled quadratics admitting at most four branches $(S_1 S_2, S_1 L_2, L_1 S_2, L_1 L_2)$. Setting $t_{r1}=t_{r2}=t_r$ ($\sigma_t\to 0^+$) and completing the square in the total return energy $\mathcal{E}_1(t_r)+\mathcal{E}_2(t_r)$ using the algebraic identity
+\begin{equation}
+\Delta_1^3 (t_r - t_{r,c}^{(1)})^2 + \Delta_2^3 (t_r - t_{r,c}^{(2)})^2 = (\Delta_1^3+\Delta_2^3)(t_r - \bar{t}_r)^2 + \frac{\Delta_1^3\Delta_2^3}{\Delta_1^3+\Delta_2^3}\big(t_{r,c}^{(1)} - t_{r,c}^{(2)}\big)^2,
+\label{eq:s4_complete}
+\end{equation}
+with $\bar{t}_r = (\Delta_1^3 t_{r,c}^{(1)} + \Delta_2^3 t_{r,c}^{(2)})/(\Delta_1^3+\Delta_2^3)$, immediately proves Eq.~(8) of the main Letter together with the combined Airy width $\Delta_{\mathrm{Ai}}^{(n_1+n_2)} = (\Delta_1^3 + \Delta_2^3)^{1/3}$, and explains directly why the classical staggered cutoffs $\kappa_{1+3} = 5.5292 < \kappa_1 + \kappa_3 = 5.5774$ and $\kappa_{1+2} = 4.6780 < \kappa_1 + \kappa_2 = 4.7154$ lie below the sums of the decoupled single-electron cutoffs.
+
+In the strict 5D simultaneous limit, the uniform 2e CFU Airy formula uses Eq.~\eqref{eq:s1_cfu} with the two coalescing 5D saddle points $(B_-,B_+)$ and 5D Gaussian prefactors
+\begin{equation}
+A_{B_\pm} = \frac{g_{2\mathrm{e}}(p_1^\pm,p_2^\pm,t_1^\pm,t_2^\pm,t_r^\pm)}{\sqrt{\tau_1^\pm\tau_2^\pm (v_{1,b}^\pm a_1^\pm)(v_{2,b}^\pm a_2^\pm)}\,\sqrt{\pm\Psi''_{2\mathrm{e}}(t_r^\pm)}}, \qquad \Psi''_{2\mathrm{e}}(t_r) = -\frac{\mathcal{C}_{2\mathrm{e}}}{a_1 a_2}.
+\label{eq:s4_weights}
+\end{equation}
+Table~\ref{tab:s3} documents the quantitative accuracy of this uniform 2e Airy amplitude across all nine helium 400~nm $(I,\text{family})$ cases against factorized direct 3D Cauchy-deformed 2e-SFA quadrature (direct grid refinement $180\times 720$ vs.\ $240\times 960$ agrees to $2.81\times 10^{-7}$). In the frequency-convolution form Eq.~\eqref{eq:s4_conv}, substituting the two uniform 1e CFU Airy amplitudes reproduces the 5D CFU spectrum at $\sigma_t = 0$ to within $0.10\%\text{--}0.33\%$ and smoothly tracks the unfolding to the lower single-electron fold as $\sigma_t$ grows to $10\,\mathrm{a.u.}$ ($1+1$ peak shifts $233.47\to 203.84\,$eV; $1+3$ peak shifts $208.93\to 174.07\,$eV at He $I=1.50\times 10^{15}\,\mathrm{W/cm}^2$).
+
+\begin{table*}[t]
+\caption{Exact uniform 2e CFU Airy amplitude versus direct 3D Cauchy-deformed 2e-SFA quadrature in helium ($\lambda=400\,$nm) across $I=0.90, 1.50, 2.00\times 10^{15}\,\mathrm{W/cm}^2$ and all three return families (all energies in eV).}
+\label{tab:s3}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+$I$ ($10^{15}\,\mathrm{W/cm}^2$) & Family & $\operatorname{Re}\Omega_c$ & $\Delta_{\mathrm{Ai}}$ (ana / num) & Airy peak & $\Omega_{1/2}$ & Med.\ mag.\ err. & Med.\ cplx.\ err. \\
+\colrule
+$0.90$ ($U_p=13.42$) & $1+2$ & $152.02$ & $7.98 / 7.98$ & $144.64$ & $152.19$ & $0.44\%$ & $1.99\%$ \\
+$0.90$ & $1+3$ & $167.85$ & $8.37 / 8.37$ & $159.80$ & $167.73$ & $0.43\%$ & $1.35\%$ \\
+$0.90$ & $1+1$ & $183.77$ & $8.41 / 8.41$ & $176.39$ & $184.19$ & $1.01\%$ & $2.71\%$ \\
+$1.50$ ($U_p=22.41$) & $1+2$ & $195.13$ & $9.42 / 9.42$ & $186.16$ & $194.92$ & $0.97\%$ & $1.49\%$ \\
+$1.50$ & $1+3$ & $218.89$ & $9.84 / 9.84$ & $208.80$ & $218.45$ & $1.18\%$ & $1.47\%$ \\
+$1.50$ & $1+1$ & $242.56$ & $9.87 / 9.87$ & $233.59$ & $242.51$ & $0.51\%$ & $2.08\%$ \\
+$2.00$ ($U_p=29.88$) & $1+2$ & $230.59$ & $10.35 / 10.35$ & $220.13$ & $230.18$ & $1.60\%$ & $1.78\%$ \\
+$2.00$ & $1+3$ & $260.82$ & $10.79 / 10.79$ & $250.36$ & $260.18$ & $1.77\%$ & $1.90\%$ \\
+$2.00$ & $1+1$ & $290.78$ & $10.82 / 10.82$ & $280.32$ & $290.46$ & $1.33\%$ & $2.12\%$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+% =============================================================================
+\section{Eikonal Coulomb/\texorpdfstring{$V_{ee}$}{V\_ee} Derivation, 1D+1D TDSE Convergence, and Finite-Pulse Holomorphicity}
+\label{sec:s5}
+% =============================================================================
+
+\emph{First-order eikonal shift, exact real-projected derivatives, and boundary terms.}---Restricting the Coulomb and repulsion eikonal phases to the real post-tunneling excursion segments $t\in[t_{j,\mathrm{Re}},t_{r,\mathrm{Re}}]$ (because sub-barrier Coulomb action along the imaginary tunneling leg primarily renormalizes the ionization amplitude rather than the real continuum kinetic-energy gain), we define the regularized real electron trajectories from the complex closed-return saddle momenta $p_{j,\mathrm{st}}(t_j,t_r)$ as
+\begin{equation}
+x_j(t;t_j,t_r) \equiv \operatorname{Re}\!\left[p_{j,\mathrm{st}}(t_j,t_r)\,(t - t_j) + \mathcal{X}(t) - \mathcal{X}(t_j)\right],
+\label{eq:s5_xj}
+\end{equation}
+which start at the real tunnel exit $x_{\mathrm{exit},j} \equiv x_j(t_{j,\mathrm{Re}}) \neq 0$ (approaching the quasistatic exit $z_{\mathrm{exit},j} = -I_{pj}/E_z(t_{j0})$ as $r_j \to 0^+$) and return near the core $x_j(t_{r,\mathrm{Re}}) \approx 0$ (up to small $O(\operatorname{Im}t_r)$ corrections). The Dyson-ordered screened nuclear attraction and continuum mutual repulsion action shifts are
+\begin{align}
+\Delta S_{\mathrm{Coul}} &= \int_{t_{1,\mathrm{Re}}}^{t_{r,\mathrm{Re}}} \frac{-Z}{\sqrt{x_1^2+a^2}}\,dt + \int_{t_{2,\mathrm{Re}}}^{t_{r,\mathrm{Re}}} \frac{-Z}{\sqrt{x_2^2+a^2}}\,dt + \Theta(t_{2,\mathrm{Re}}-t_{1,\mathrm{Re}})\int_{t_{1,\mathrm{Re}}}^{t_{2,\mathrm{Re}}} \frac{\lambda_{ee}}{\sqrt{x_1^2+a^2}}\,dt, \nonumber \\
+\Delta S_{ee} &= \int_{t_{\mathrm{hi}}}^{t_{r,\mathrm{Re}}} \frac{\lambda_{ee}}{\sqrt{(x_1-x_2)^2+b^2}}\,dt,
+\label{eq:s5_eik}
+\end{align}
+where $Z=2$, $a^2=0.50$, $b^2=0.328$, and $t_{\mathrm{hi}}=\max(t_{1,\mathrm{Re}},t_{2,\mathrm{Re}})$ (taking the symmetric tie $t_{\mathrm{hi}} = \frac{1}{2}(t_{1,\mathrm{Re}}+t_{2,\mathrm{Re}})$ when $|t_{1,\mathrm{Re}}-t_{2,\mathrm{Re}}|<10^{-2}\,\mathrm{a.u.}$ in $(1+1)$, where the screening integral vanishes identically). Projecting the first-order caustic envelope theorem Eq.~(9) of the main Letter onto real-time displacements $t_k \to t_k + \delta t_k$ ($\delta t_k \in \mathbb{R}$, holding $\operatorname{Im}t_k$ fixed) yields
+\begin{equation}
+\Delta\Omega_c^{\mathrm{Coul}+ee} = \frac{\partial\Delta S}{\partial t_{r,\mathrm{Re}}} - \operatorname{Re}(\Lambda_1)\frac{\partial\Delta S}{\partial t_{1,\mathrm{Re}}} - \operatorname{Re}(\Lambda_2)\frac{\partial\Delta S}{\partial t_{2,\mathrm{Re}}}.
+\label{eq:s5_env_real}
+\end{equation}
+Applying the Leibniz rule to Eq.~\eqref{eq:s5_eik} gives the exact boundary and interior derivatives. For any single-electron potential $V_j(x_j)$ integrated over $[t_{j,\mathrm{Re}},t_{r,\mathrm{Re}}]$, writing $V_j(x_j(t_{r,\mathrm{Re}})) = \int_{t_{j,\mathrm{Re}}}^{t_{r,\mathrm{Re}}} \frac{d}{dt}[\frac{t-t_{j,\mathrm{Re}}}{\tau_{j,\mathrm{Re}}}V_j(x_j)]\,dt$ cancels the core endpoint value $V_j(x_j(t_{r,\mathrm{Re}}))$ identically (removing core singularities as $a^2\to 0^+$ while $x_{\mathrm{exit},j} = x_j(t_{j,\mathrm{Re}})$ remains outside the core):
+\begin{equation}
+\frac{\partial}{\partial t_{r,\mathrm{Re}}}\int_{t_{j,\mathrm{Re}}}^{t_{r,\mathrm{Re}}} V_j(x_j)\,dt = \frac{1}{\tau_{j,\mathrm{Re}}}\int_{t_{j,\mathrm{Re}}}^{t_{r,\mathrm{Re}}} V_j(x_j)\,dt + \int_{t_{j,\mathrm{Re}}}^{t_{r,\mathrm{Re}}}\!\left[\frac{t-t_{j,\mathrm{Re}}}{\tau_{j,\mathrm{Re}}}\dot{x}_j + \frac{\partial x_j}{\partial t_{r,\mathrm{Re}}}\right]V'_j(x_j)\,dt,
+\label{eq:s5_ibp}
+\end{equation}
+where $\tau_{j,\mathrm{Re}} = t_{r,\mathrm{Re}} - t_{j,\mathrm{Re}}$, while differentiating with respect to the birth times retains both the finite tunnel-exit boundary terms $-V_j(x_{\mathrm{exit},j})$ and the explicit two-electron piecewise boundary contributions at the screening switchover $t_{2,\mathrm{Re}}$ and repulsion onset $t_{\mathrm{hi}}$:
+\begin{align}
+\left.\frac{\partial \Delta S_{\mathrm{Coul}}}{\partial t_{2,\mathrm{Re}}}\right|_{\mathrm{bdry}} &= \frac{Z}{\sqrt{x_{\mathrm{exit},2}^2+a^2}} + \Theta(t_{2,\mathrm{Re}}-t_{1,\mathrm{Re}})\frac{\lambda_{ee}}{\sqrt{x_1(t_{2,\mathrm{Re}})^2+a^2}}, \nonumber \\
+\frac{\partial \Delta S_{ee}}{\partial t_{k,\mathrm{Re}}} &= -\frac{\partial t_{\mathrm{hi}}}{\partial t_{k,\mathrm{Re}}}\frac{\lambda_{ee}}{\sqrt{\big(x_1(t_{\mathrm{hi}})-x_2(t_{\mathrm{hi}})\big)^2+b^2}} + \int_{t_{\mathrm{hi}}}^{t_{r,\mathrm{Re}}}\frac{-\lambda_{ee}(x_1-x_2)}{[(x_1-x_2)^2+b^2]^{3/2}}\frac{\partial (x_1-x_2)}{\partial t_{k,\mathrm{Re}}}\,dt \qquad (k=1,2),
+\label{eq:s5_bdry}
+\end{align}
+and similarly $\partial_{t_{r,\mathrm{Re}}}\Delta S_{ee}$ includes the return-time endpoint $+\lambda_{ee}/\sqrt{(x_1(t_{r,\mathrm{Re}})-x_2(t_{r,\mathrm{Re}}))^2+b^2}$ plus the interior $\partial_{t_{r,\mathrm{Re}}}(x_1-x_2)$ integral. This formulation satisfies exact constant-potential gauge invariance: adding $\Delta V_j = \text{const}$ yields $\Delta\Omega_c = (1+\operatorname{Re}\Lambda_j)\Delta V_j = \operatorname{Re}(\partial\Omega_c/\partial I_{pj})\Delta V_j$ identically with zero double-counting of the ionic screening term. Composite Gauss--Legendre quadrature ($32$ vs.\ $64$ panels) converges within $1.35\times 10^{-9}\,$eV and matches fourth-order step-refined finite-difference derivatives ($h=2\times 10^{-4}$ vs.\ $4\times 10^{-4}\,\mathrm{a.u.}$) to within $7.00\times 10^{-9}\,$eV across all families. Table~\ref{tab:s4} details the 1D+1D $\lambda_{ee}$ correlation dial at $I=1.50\times 10^{15}\,\mathrm{W/cm}^2$.
+
+\begin{table*}[t]
+\caption{Converged 1D+1D helium TDSE $\lambda_{ee}$ correlation dial ($400\,$nm, $I=1.50\times 10^{15}\,\mathrm{W/cm}^2$, $X_{\max}=120\,\mathrm{a.u.}$, $\Delta x=0.25\,\mathrm{a.u.}$, $\Delta t=0.04\,\mathrm{a.u.}$) separating static ground-state binding $I_0(\lambda_{ee})$ from dynamic eikonal Coulomb and repulsion shifts (all energies in eV except $E_0$ in a.u.). The $+4.62\,$eV step in active 8-cycle Volkov $(1+3)$ between $\lambda_{ee}=0.25$ and $0.50$ reflects half-cycle $m=7$ crossing the $10^{-2}$ tunneling-weight threshold (see Table~\ref{tab:s_hc}(a)).}
+\label{tab:s4}
+\begin{ruledtabular}
+\begin{tabular}{cccccccc}
+$\lambda_{ee}$ & $E_0$ (a.u.) & $I_0(\lambda_{ee})$ & $N(T_p)$ & $[4.3,5.6]\,U_p$ mean & 1D+1D TDSE DER & 8-cyc Volkov $1{+}3$ & $\Delta\Omega_C / \Delta\Omega_{ee}^{\mathrm{cont}}$ ($1{+}3$ shifted) \\
+\colrule
+\rule{0pt}{2.5ex}$0.00$ & $-4.00011$ & $108.85$ & $1.0000$ & $2.74\times 10^{-17}$ & absent & $236.50$ & $-9.90 / {+0.00}$ ($226.60$) \\
+$0.25$ & $-3.71058$ & $100.97$ & $0.9995$ & $2.31\times 10^{-11}$ & $225.62 \pm 1.10$ & $228.06$ & $-7.64 / {+5.12}$ ($225.54$) \\
+$0.50$ & $-3.43024$ & $93.34$ & $0.9889$ & $6.07\times 10^{-11}$ & $220.31 \pm 0.71$ & $232.68$ & $-5.61 / {+9.90}$ ($236.97$) \\
+$0.75$ & $-3.16061$ & $86.00$ & $0.8760$ & $2.88\times 10^{-11}$ & $214.48 \pm 0.61$ & $224.68$ & $-3.80 / {+14.35}$ ($235.23$) \\
+$1.00$ & $-2.90359$ & $79.01$ & $0.5020$ & $8.04\times 10^{-12}$ & $211.77 \pm 5.32$ & $217.01$ & $-2.17 / {+18.50}$ ($233.33$) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\emph{Two-line knee calibration on analytical 2e CFU Airy spectra.}---To verify objectively which feature of a diffraction-broadened DER cutoff is extracted by the unified two-line log-power knee algorithm of Sec.~\ref{sec:s1}, we applied the identical $3\times 3$ smoothing/window knee extractor directly to the analytical 2e CFU Airy dipole and dipole-acceleration ($\Omega^4 S$) spectra across all twelve helium $400\,$nm $(I,\text{family})$ combinations ($I\in\{0.90, 1.50, 2.00, 2.25\}\times 10^{15}\,\mathrm{W/cm}^2$) and five dynamic-range floors ($10^{-2}\text{--}10^{-6}$ below the Airy peak). As summarized in Table~\ref{tab:s_knee}, across all twelve cases and realistic TDSE dynamic ranges ($10^{-2}\text{--}10^{-6}$), the two-line knee extracts the \emph{caustic shoulder} $\operatorname{Re}\Omega_c$ ($\zeta_{\mathrm{knee}} \in [-0.10, +0.27]$ at $10^{-4}$ floor, within $-0.94\text{ to }+2.99\,$eV of $\operatorname{Re}\Omega_c$ and matching $\Omega^4 S$ to within $0.02\text{--}0.60\,$eV), rather than the Airy peak ($\zeta = -1.019$, lying $6.9\text{--}14.1\,$eV lower). Consequently, the fact that converged 1D+1D TDSE cutoffs sit $6\text{--}10\,$eV below the 8-cycle Volkov $(1+3)$ caustic shoulder reflects genuine non-perturbative collinear repulsion and longitudinal back-reaction along 1D trajectories (where electrons cannot bypass one another laterally), rather than an Airy-peak offset of the knee estimator.
+
+\begin{table*}[t]
+\caption{Calibration of the unified TDSE two-line log-power knee extractor on analytical 2e CFU Airy spectra in helium evaluated on a 320-point energy grid ($\lambda=400\,$nm; $I$ in $10^{15}\,\mathrm{W/cm}^2$, all energies in eV; finer grid resolution accounts for the $0.1\text{--}0.6\,$eV Airy-peak offset relative to Table~\ref{tab:s3}'s 41-point direct-3D-SFA grid). Floors $10^{-2}, 10^{-4}, 10^{-6}$ specify the dynamic range below the Airy peak; $\Omega^4 S$ denotes the dipole-acceleration knee at $10^{-4}$ floor, and $\Delta_{\mathrm{k}} = \mathrm{Knee} - \operatorname{Re}\Omega_c$.}
+\label{tab:s_knee}
+\setlength{\tabcolsep}{2.4pt}
+\begin{ruledtabular}
+\begin{tabular}{lcccccccc}
+$I$ & Fam. & $\operatorname{Re}\Omega_c$ & Peak & $\Omega_{1/2}$ & Knee ($10^{-2}/10^{-4}/10^{-6}$) & $\Omega^4 S$ ($10^{-4}$) & $\Delta_{\mathrm{k}}$ ($10^{-4}$) & $\zeta_{\mathrm{k}}$ ($10^{-4}$) \\
+\colrule
+$0.90$ & $1+1$ & $183.77$ & $176.17$ & $184.18$ & $183.69 / 183.93 / 183.93$ & $183.63$ & $+0.15$ & $+0.02$ \\
+$0.90$ & $1+3$ & $167.85$ & $159.90$ & $167.72$ & $166.40 / 168.68 / 169.79$ & $168.89$ & $+0.83$ & $+0.10$ \\
+$0.90$ & $1+2$ & $152.02$ & $144.62$ & $152.19$ & $148.41 / 151.50 / 154.30$ & $151.97$ & $-0.52$ & $-0.07$ \\
+$1.50$ & $1+1$ & $242.56$ & $233.10$ & $242.50$ & $242.90 / 244.88 / 246.55$ & $244.95$ & $+2.32$ & $+0.24$ \\
+$1.50$ & $1+3$ & $218.89$ & $209.40$ & $218.43$ & $217.79 / 220.15 / 222.35$ & $220.36$ & $+1.26$ & $+0.13$ \\
+$1.50$ & $1+2$ & $195.13$ & $186.18$ & $194.92$ & $191.24 / 194.19 / 197.20$ & $194.79$ & $-0.94$ & $-0.10$ \\
+$2.00$ & $1+1$ & $290.78$ & $280.48$ & $290.45$ & $291.53 / 293.72 / 295.62$ & $293.70$ & $+2.93$ & $+0.27$ \\
+$2.00$ & $1+3$ & $260.82$ & $250.23$ & $260.17$ & $260.10 / 262.48 / 264.87$ & $262.54$ & $+1.65$ & $+0.15$ \\
+$2.00$ & $1+2$ & $230.59$ & $220.68$ & $230.16$ & $227.00 / 230.12 / 232.98$ & $230.40$ & $-0.46$ & $-0.04$ \\
+$2.25$ & $1+1$ & $314.78$ & $303.66$ & $314.34$ & $315.31 / 317.78 / 319.92$ & $317.65$ & $+2.99$ & $+0.27$ \\
+$2.25$ & $1+3$ & $281.71$ & $270.82$ & $280.97$ & $281.00 / 283.49 / 285.67$ & $283.57$ & $+1.78$ & $+0.16$ \\
+$2.25$ & $1+2$ & $248.25$ & $237.67$ & $247.73$ & $244.96 / 248.02 / 250.89$ & $248.40$ & $-0.23$ & $-0.02$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\emph{Eikonal regularization sensitivity and 3D transverse wavepacket spreading.}---Table~\ref{tab:s_eik} quantifies the sensitivity of $\Delta\Omega_C(a^2)$ and $\Delta\Omega_{ee}^{\mathrm{cont}}(b_{\mathrm{eff}}^2)$ across $a^2\in\{0.05,0.25,0.50,1.00\}\,\mathrm{a.u.}^2$, $b_{\mathrm{eff}}^2\in\{0.328,1.0,4.0,16.0\}\,\mathrm{a.u.}^2$, and four physically bracketed 3D transverse wavepacket-spreading scales $b_{\mathrm{3D}}^2 = \sigma_{\perp,1}^2 + \sigma_{\perp,2}^2$: (i) birth-exit lower bound $\sigma_{\perp,j}^2 = \operatorname{Im}t_j$; (ii) 2D returning-bridge path average $\sigma_{\perp,j}^2 = |\tau_j|/3$; (iii) direct excursion scale $\sigma_{\perp,j}^2 = |\tau_j|$; and (iv) free PPT half-excursion spread $\sigma_{\perp,j}^2 = \operatorname{Im}t_j + (\operatorname{Re}\tau_j/2)^2/\operatorname{Im}t_j$. For same-half-cycle $(1+1)$, $\Delta\Omega_C$ varies by $<0.33\,$eV across a 20-fold change in $a^2$ (reflecting the return-point core cancellation), whereas 3D transverse spreading reduces $\Delta\Omega_{ee}^{\mathrm{cont}}$ from $+13.4\text{--}17.6\,$eV (collinear $b^2=0.328$) to $+5.5\text{--}6.2\,$eV in the returning-bridge model ($b_{\mathrm{3D}}^2\approx 24.2\text{--}24.7\,\mathrm{a.u.}^2$), yielding a total 3D $(1+1)$ eikonal band of $+8.3\text{--}13.0\,$eV ($+11.2\text{--}11.4\,$eV bridge). For staggered $(1+3)$, 3D spreading lowers $\Delta\Omega_{ee}^{\mathrm{cont}}$ to $+5.4\text{--}6.1\,$eV (bridge $b_{\mathrm{3D}}^2\approx 43.8\text{--}44.1\,\mathrm{a.u.}^2$), partially canceling $\Delta\Omega_C < 0$ to yield a modest net shift of $+1.1\text{--}4.9\,$eV (full 3D model bracket $-2.3\text{ to }+8.0\,$eV).
+
+\begin{table*}[t]
+\caption{First-order eikonal sensitivity in helium ($\lambda=400\,$nm; $I$ in $10^{15}\,\mathrm{W/cm}^2$, shifts in eV, $a^2,b^2$ in $\mathrm{a.u.}^2$). Columns 2 and 3 sweep $a^2\in\{0.05,0.25,0.50,1.00\}$ (at $b^2=0.328$) and $b_{\mathrm{eff}}^2\in\{0.328,1,4,16\}$ (at $a^2=0.50$). ``3D bridge'' uses $\sigma_{\perp,j}^2 = |\tau_j|/3$; ``3D bracket'' spans all four spreading models (free PPT to birth-exit) at $a^2=0.50$.}
+\label{tab:s_eik}
+\setlength{\tabcolsep}{2.2pt}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+$I$, Fam. & $\Delta\Omega_C(a^2)$ ($0.05/0.25/0.50/1.00$) & $\Delta\Omega_{ee}^{\mathrm{cont}}(b^2)$ ($0.328/1/4/16$) & $b_{\mathrm{3D}}^2$ & $\Delta\Omega_{ee}^{\mathrm{3D}}$ & $\Delta\Omega_{\mathrm{tot}}^{\mathrm{3D}}$ & 3D bracket \\
+\colrule
+$0.90$, $1+1$ & $+5.78/{+5.75}/{+5.66}/{+5.49}$ & $+13.42/{+11.48}/{+9.04}/{+6.39}$ & $24.7$ & $+5.54$ & $+11.20$ & $+9.00\text{ to }{+11.74}$ \\
+$0.90$, $1+3$ & $-8.13/{-5.42}/{-4.27}/{-3.14}$ & $+17.57/{+14.70}/{+11.16}/{+7.73}$ & $44.1$ & $+5.40$ & $+1.13$ & $-2.29\text{ to }{+3.16}$ \\
+$0.90$, $1+2$ & $+18.87/{+14.17}/{+12.03}/{+9.79}$ & $+5.80/{+5.06}/{+4.16}/{+3.27}$ & $34.8$ & $+2.78$ & $+14.82$ & $+13.79\text{ to }{+15.23}$ \\
+$1.50$, $1+1$ & $+5.62/{+5.54}/{+5.45}/{+5.29}$ & $+15.53/{+13.13}/{+10.06}/{+6.85}$ & $24.4$ & $+5.90$ & $+11.35$ & $+8.71\text{ to }{+12.41}$ \\
+$1.50$, $1+3$ & $-4.31/{-2.80}/{-2.17}/{-1.56}$ & $+18.50/{+15.53}/{+11.87}/{+8.29}$ & $43.9$ & $+5.85$ & $+3.68$ & $-0.26\text{ to }{+6.31}$ \\
+$1.50$, $1+2$ & $+14.92/{+11.66}/{+10.19}/{+8.66}$ & $+5.67/{+4.97}/{+4.11}/{+3.26}$ & $34.6$ & $+2.78$ & $+12.98$ & $+11.87\text{ to }{+13.49}$ \\
+$2.00$, $1+1$ & $+5.45/{+5.37}/{+5.28}/{+5.13}$ & $+16.98/{+14.22}/{+10.71}/{+7.12}$ & $24.3$ & $+6.11$ & $+11.38$ & $+8.46\text{ to }{+12.82}$ \\
+$2.00$, $1+3$ & $-3.10/{-1.92}/{-1.45}/{-1.00}$ & $+18.76/{+15.79}/{+12.12}/{+8.53}$ & $43.8$ & $+6.06$ & $+4.61$ & $+0.41\text{ to }{+7.58}$ \\
+$2.00$, $1+2$ & $+13.17/{+10.48}/{+9.27}/{+8.01}$ & $+5.51/{+4.84}/{+4.02}/{+3.20}$ & $34.6$ & $+2.75$ & $+12.02$ & $+10.88\text{ to }{+12.58}$ \\
+$2.25$, $1+1$ & $+5.38/{+5.29}/{+5.20}/{+5.05}$ & $+17.63/{+14.70}/{+10.98}/{+7.23}$ & $24.2$ & $+6.19$ & $+11.39$ & $+8.34\text{ to }{+13.01}$ \\
+$2.25$, $1+3$ & $-2.61/{-1.64}/{-1.22}/{-0.81}$ & $+18.79/{+15.84}/{+12.18}/{+8.60}$ & $43.8$ & $+6.14$ & $+4.92$ & $+0.62\text{ to }{+8.01}$ \\
+$2.25$, $1+2$ & $+12.53/{+10.03}/{+8.92}/{+7.76}$ & $+5.43/{+4.77}/{+3.97}/{+3.16}$ & $34.5$ & $+2.72$ & $+11.64$ & $+10.50\text{ to }{+12.22}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\emph{1D+1D TDSE numerical convergence.}---The collinear two-electron TDSE is initialized in the exact singlet ground state via imaginary-time relaxation~\cite{Kosloff1986CPL} and propagated with second-order split-operator Strang splitting~\cite{Strang1968SIAM} using a quartic complex absorbing boundary layer of width $W$. Time-step refinement ($\Delta t=0.04, 0.02, 0.01$ vs.\ $0.005\,\mathrm{a.u.}$) yields dipole-acceleration errors $[5.02\times 10^{-7}, 1.19\times 10^{-7}, 2.39\times 10^{-8}]$ with Richardson convergence order $2.001$. Spatial refinement ($\Delta x = 0.30, 0.25, 0.20\,\mathrm{a.u.}$ at fixed $X_{\max}=48\,\mathrm{a.u.}$) converges $E_0 = [-2.903661, -2.903592, -2.903554]\,\mathrm{a.u.}$ ($\Delta E_0 = 3.76\times 10^{-5}\,\mathrm{a.u.}$ between $0.25$ and $0.20\,\mathrm{a.u.}$) and lowers relative $L_2$ waveform error from $2.81\times 10^{-4}$ to $2.87\times 10^{-5}$. Box-size convergence at $I=0.90\times 10^{15}\,\mathrm{W/cm}^2$ is documented in Table~\ref{tab:s5} and Fig.~\ref{fig:s2}(b): the DER cutoff shifts by only $0.09\,$eV from $X_{\max}=100$ to $120\,\mathrm{a.u.}$ and $0.03\,$eV relative to $130\,\mathrm{a.u.}$
+
+\begin{table*}[t]
+\caption{Box-size $X_{\max}$ and quartic absorber width $W$ convergence of the 1D+1D helium TDSE at $\lambda=400\,$nm, $I=0.90\times 10^{15}\,\mathrm{W/cm}^2$ (8-cycle $\sin^2$ pulse, $\Delta x=0.25\,\mathrm{a.u.}$, $\Delta t=0.04\,\mathrm{a.u.}$).}
+\label{tab:s5}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+Grid points $N_x$ & $X_{\max}$ (a.u.) & Absorber $W$ (a.u.) & Active interior (a.u.) & Final norm $N(T_p)$ & SER knee (eV) & DER knee (eV) \\
+\colrule
+$641$ & $80.0$ & $35.0$ & $45.0$ & $0.8430$ & $72.45 \pm 0.55$ & $155.95 \pm 1.51$ \\
+$801$ & $100.0$ & $45.0$ & $55.0$ & $0.8540$ & $72.48 \pm 0.55$ & $159.21 \pm 1.11$ \\
+$961$ & $120.0$ & $50.0$ & $70.0$ & $0.8618$ & $72.48 \pm 0.55$ & $159.30 \pm 1.12$ \\
+$1041$ (ref.) & $130.0$ & $55.0$ & $75.0$ & $0.869$ & $72.48 \pm 0.55$ & $159.33 \pm 1.12$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\emph{Finite-pulse contour holomorphicity.}---The three zero-DC pulse envelopes of duration $T_p = N_c T_0$ are:
+(1) Integer-cycle $\sin^2$ pulse $E_z(t) = E_0\sin^2(\pi t/T_p)\cos(\omega t) = E_0[\frac{1}{2}\cos(\omega t) - \frac{1}{4}\cos(\omega_+ t) - \frac{1}{4}\cos(\omega_- t)]$ with $\omega_\pm = \omega(1 \pm 1/N_c)$, which is entire in $\mathbb{C}$ and satisfies $\int_0^{T_p} E_z(t)\,dt = 0$ identically for all $N_c \ge 2$ (whereas $N_c=1$ yields $\omega_-=0$ and net area $-E_0 T_p/4$);
+(2) $\sin^2$-ramped trapezoidal pulse ($N_{\mathrm{ramp}}=1$ cycle), whose piecewise-trigonometric $A_z(t)$ is $C^2$-continuous at real ramp junctions $k_n\in\{T_{\mathrm{ramp}}, T_p-T_{\mathrm{ramp}}\}$; complex displacement contours crossing a junction are routed through the real knot $k_n + 0i$ to preserve exact piecewise analyticity;
+(3) Entire zero-DC Gaussian pulse $A_z(t) = -A_0\exp[-(t-t_0)^2/(2\sigma_p^2)]\sin[\omega(t-t_0)]$ with intensity FWHM matched to the $N_c$-cycle $\sin^2$ pulse via $\sigma_p = \frac{\arccos(2^{-1/4})}{\pi\sqrt{\ln 2}}N_c T_0 = 0.218638\,N_c T_0$. Complex contour quadrature ($96$ vs.\ $128$ Gauss--Legendre nodes) converges within $1.88\times 10^{-12}\,$eV across all shapes and durations, and the CW limit matches to $5.68\times 10^{-14}\,$eV. To compare tunneling weights across distinct half-cycles of a finite pulse (and across ellipticity in Sec.~\ref{sec:s6}) without spurious $(\operatorname{Im}\Omega_c)\operatorname{Re}t_r^*$ time-origin drift, we evaluate the dipole phase at the real emitted photon energy $\Omega = \operatorname{Re}\Omega_c$:
+\begin{equation}
+\Phi_c^{\mathrm{inv}} \equiv (\operatorname{Re}\Omega_c)\,t_r^* - S_{2\mathrm{e}}(p_1^*, p_2^*, t_1^*, t_2^*, t_r^*), \qquad Y_c \propto \exp\!\big(-2\operatorname{Im}\Phi_c^{\mathrm{inv}}\big).
+\label{eq:s5_phiinv}
+\end{equation}
+Under any shift of time origin $t \to t + \Delta T$ ($\Delta T \in \mathbb{R}$), $\Phi_c^{\mathrm{inv}}$ shifts by the purely real constant $(\operatorname{Re}\Omega_c)\Delta T$, leaving $\operatorname{Im}\Phi_c^{\mathrm{inv}}$ and relative half-cycle weights $Y_{\mathrm{hc}}/Y_{\max}$ strictly invariant. Table~\ref{tab:s6} compiles all finite-pulse 2e-SFA shifts and 1D+1D TDSE verification runs; note that the larger $\pm 4.03\,$eV fit uncertainty of the $N_c=16$ trapezoidal TDSE run reflects $86\%$ ground-state depletion ($N(T_p)=0.143$) across the extended 14-cycle flat-top.
+
+\begin{table*}[t]
+\caption{Finite-pulse envelope-shape caustic comparison in helium ($\lambda=400\,$nm). Top: active-half-cycle 2e-SFA shift $\operatorname{Re}(\Omega_c-\Omega_c^{\mathrm{CW}})$ at $I=1.50\times 10^{15}\,\mathrm{W/cm}^2$ (in eV). Bottom: converged 1D+1D TDSE DER knees versus active 2e-SFA $(1+3)$ caustics at $I=0.90\times 10^{15}\,\mathrm{W/cm}^2$ ($X_{\max}=100\,\mathrm{a.u.}$, $W=45\,\mathrm{a.u.}$, $\Delta t=0.05\,\mathrm{a.u.}$; bare CW $1+3$ caustic shoulder $167.85\,$eV).}
+\label{tab:s6}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+\multicolumn{4}{c}{(a) Complex 2e-SFA finite-pulse shifts vs.\ CW at $I=1.50\times 10^{15}\,\mathrm{W/cm}^2$ ($1{+}1 / 1{+}2 / 1{+}3$, eV)} \\
+Envelope & $N_c = 4$ & $N_c = 8$ & $N_c = 16$ \\
+\colrule
+$\sin^2$ & $+1.06 / {-40.49} / {-50.49}$ & $+0.25 / {+1.34} / {-1.89}$ & $+0.06 / {+0.34} / {-0.54}$ \\
+Trapezoidal ($N_{\mathrm{ramp}}=1$) & $+0.00 / {+0.00} / {+0.00}$ & $+0.00 / {+0.00} / {+0.00}$ & $+0.00 / {+0.00} / {+0.00}$ \\
+Gaussian (matched FWHM) & $-8.18 / {-42.55} / {-52.74}$ & $-2.12 / {-0.39} / {-3.89}$ & $-0.54 / {-0.08} / {-1.08}$ \\
+\colrule
+\multicolumn{4}{c}{(b) Converged 1D+1D TDSE DER knee / active 2e-SFA $1{+}3$ caustic at $I=0.90\times 10^{15}\,\mathrm{W/cm}^2$ (eV)} \\
+Envelope & $N_c = 4$ & $N_c = 8$ & $N_c = 16$ \\
+\colrule
+$\sin^2$ & $142.96 \pm 0.96$ / $136.80$ & $159.22 \pm 1.10$ / $166.91$ & $160.53 \pm 1.71$ / $167.58$ \\
+Trapezoidal ($N_{\mathrm{ramp}}=1$) & ramp-junction wing\footnotemark[1] / $167.85$ & $157.71 \pm 0.54$ / $167.85$ & $169.90 \pm 4.03$ / $167.85$ \\
+Gaussian (matched FWHM) & $137.59 \pm 0.87$ / $135.43$ & $157.22 \pm 0.90$ / $165.68$ & $159.50 \pm 1.53$ / $167.25$ \\
+\end{tabular}
+\end{ruledtabular}
+\footnotetext[1]{At $N_c=4$, the piecewise-$C^2$ ramp-to-flat-top junction generates a $\sim 10^{-13}$ high-frequency algebraic wing above $160\,$eV, precluding a clean two-line knee fit.}
+\end{table*}
+
+Table~\ref{tab:s_hc} documents the competing half-cycle relative tunneling weights $Y_{\mathrm{hc}}/Y_{\max}$ and active-threshold sensitivity across $\{10^{-1}, 10^{-2}, 10^{-3}, 10^{-4}\}$. In the 8-cycle $\sin^2$ $(1+3)$ $\lambda_{ee}$ dial at $I=1.50\times 10^{15}\,\mathrm{W/cm}^2$ [Table~\ref{tab:s_hc}(a)], $\operatorname{Re}\Omega_c$ decreases strictly monotonically on every fixed half-cycle ($m=7$ or $m=8$) as $I_{p1}(\lambda_{ee})$ drops; the $+4.62\,$eV upward step in Fig.~3(b) and Table~\ref{tab:s4} between $\lambda_{ee}=0.25$ and $0.50$ arises solely because reducing $I_{p1}$ raises the relative weight of rising-edge half-cycle $m=7$ from $5.90\times 10^{-3}$ to $1.97\times 10^{-2}$, crossing the $10^{-2}$ active cutoff threshold and switching selection from $m=8$ ($228.06\,$eV) to $m=7$ ($232.68\,$eV). Conversely, in the four-cycle ($N_c=4$) $\sin^2$ and Gaussian $(1+3)$ pulses [Table~\ref{tab:s_hc}(b)], the higher-energy rising-edge half-cycle is exponentially suppressed to $Y_{\mathrm{hc}}/Y_{\max} \le 5.4\times 10^{-5}$, rendering the predicted $(1+3)$ cutoff collapse completely invariant across four orders of magnitude of threshold ($10^{-1}\text{--}10^{-4}$).
+
+\begin{table*}[t]
+\caption{Competing half-cycle relative tunneling weights $Y_{\mathrm{hc}}/Y_{\max}$ [Eq.~\eqref{eq:s5_phiinv}] and active-threshold sensitivity across $\{10^{-1}, 10^{-2}, 10^{-3}, 10^{-4}\}$ in helium ($\lambda=400\,$nm; $I$ in $10^{15}\,\mathrm{W/cm}^2$, energies in eV).}
+\label{tab:s_hc}
+\setlength{\tabcolsep}{2.8pt}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+\multicolumn{6}{c}{(a) 8-cycle $\sin^2$ $(1+3)$ $\lambda_{ee}$ dial at $I=1.50$: half-cycles $m=7$ vs.\ $m=8$} \\
+$\lambda_{ee}$ & $m=7$: $\operatorname{Re}\Omega_c$ & $m=7$: $Y_{\mathrm{hc}}/Y_{\max}$ & $m=8$: $\operatorname{Re}\Omega_c$ & $m=8$: $Y_{\mathrm{hc}}/Y_{\max}$ & Active ($10^{-2}$) \\
+\colrule
+$0.00$ & $249.48$ & $1.63\times 10^{-3}$ & $236.50$ & $2.96\times 10^{-1}$ & $m=8$ ($236.50$) \\
+$0.25$ & $240.96$ & $5.90\times 10^{-3}$ & $228.06$ & $4.60\times 10^{-1}$ & $m=8$ ($228.06$) \\
+$0.50$ & $232.68$ & $1.97\times 10^{-2}$ & $219.85$ & $6.96\times 10^{-1}$ & $m=7$ ($232.68$) \\
+$0.75$ & $224.68$ & $5.87\times 10^{-2}$ & $211.94$ & $1.00$ & $m=7$ ($224.68$) \\
+$1.00$ & $217.01$ & $1.14\times 10^{-1}$ & $204.37$ & $1.00$ & $m=7$ ($217.01$) \\
+\colrule
+\multicolumn{6}{c}{(b) $N_c=4$ active $\operatorname{Re}\Omega_c$ across thresholds and suppressed rising-edge weight} \\
+$I$, Shape, Fam. & Thr.\ $10^{-1}$ & Thr.\ $10^{-2}$ & Thr.\ $10^{-3}$ & Thr.\ $10^{-4}$ & Rising-edge $Y_{\mathrm{hc}}/Y_{\max}$ \\
+\colrule
+$0.90$, $\sin^2$, $1+3$ & $136.80$ & $136.80$ & $136.80$ & $136.80$ & $4.94\times 10^{-7}$ ($165.12\,$eV) \\
+$0.90$, Gaussian, $1+3$ & $135.43$ & $135.43$ & $135.43$ & $135.43$ & $2.35\times 10^{-5}$ ($161.36\,$eV) \\
+$0.90$, Trapezoid, $1+3$ & $167.85$ & $167.85$ & $169.17$ & $169.17$ & $1.30\times 10^{-3}$ ($169.17\,$eV) \\
+$1.50$, $\sin^2$, $1+3$ & $168.40$ & $168.40$ & $168.40$ & $168.40$ & $7.49\times 10^{-7}$ ($213.75\,$eV) \\
+$1.50$, Gaussian, $1+3$ & $166.15$ & $166.15$ & $166.15$ & $166.15$ & $5.39\times 10^{-5}$ ($207.44\,$eV) \\
+$1.50$, $\sin^2$, $1+1$ & $195.62$ & $243.62$ & $243.62$ & $243.62$ & $8.84\times 10^{-2}$ ($243.62\,$eV) \\
+$1.50$, Gaussian, $1+1$ & $234.38$ & $234.38$ & $234.38$ & $234.38$ & $1.02\times 10^{-1}$ ($234.38\,$eV) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+% =============================================================================
+\section{Weak-Ellipticity Two-Electron Caustic Shifts (\texorpdfstring{$\varepsilon \in [0, 0.25]$}{eps in [0, 0.25]})}
+\label{sec:s6}
+% =============================================================================
+
+To bridge the linear-polarization caustic theory to elliptically polarized DER, consider a constant-peak-intensity elliptical CW driving field~\cite{Antoine1996PRA},
+\begin{equation}
+E_x(t) = \frac{E_0}{\sqrt{1+\varepsilon^2}}\cos(\omega t), \qquad E_y(t) = \frac{E_0\,\varepsilon}{\sqrt{1+\varepsilon^2}}\sin(\omega t),
+\label{eq:s6_field}
+\end{equation}
+whose ponderomotive energy $U_p = E_0^2/(4\omega^2)$ is independent of ellipticity $\varepsilon$. After integrating out the out-of-plane transverse momenta $(p_{1z},p_{2z})$ from the full 9D (3D+3D) integral, eliminating the four in-plane canonical momentum components $\mathbf{p}_j=(p_{jx},p_{jy})$ reduces the seven-dimensional in-plane integral to the three complex times $(t_1,t_2,t_r)$ with longitudinal and transverse dimensionless velocities $u_{j,b}=k_{jx}-\sin\alpha_j$, $u_{j,r}=k_{jx}-\sin\alpha_r$, $w_{j,b}=k_{jy}+\cos\alpha_j$, and $w_{j,r}=k_{jy}+\cos\alpha_r$, where $k_{jx}=-(\cos\alpha_r-\cos\alpha_j)/\tau_j$ and $k_{jy}=-(\sin\alpha_r-\sin\alpha_j)/\tau_j$. The exact elliptical saddle-point equations read
+\begin{equation}
+2 u_{j,b}^2 + r_j + \varepsilon^2(2 w_{j,b}^2 + r_j) = 0 \quad (j=1,2), \qquad
+\frac{\Omega}{U_p} = \frac{2}{1+\varepsilon^2}\sum_{j=1}^2 (u_{j,r}^2 + \varepsilon^2 w_{j,r}^2) + r_1 + r_2.
+\label{eq:s6_sp}
+\end{equation}
+Perturbing Eq.~\eqref{eq:s6_sp} around $\varepsilon=0$ and applying the caustic envelope theorem ($d\Omega_{\mathrm{sp}}^{(0)}/d\alpha_r = 0$, canceling $\delta\alpha_r$) yields the exact leading quadratic two-electron ellipticity redshift:
+\begin{align}
+\frac{\Omega_c^{(n_1+n_2)}(\varepsilon) - \Omega_c^{(n_1+n_2)}(0)}{U_p} &= \beta_\varepsilon^{(n_1+n_2)}(r_1,r_2)\,\varepsilon^2 + O(\varepsilon^4), \nonumber \\
+\beta_\varepsilon^{(n_1+n_2)} &= \sum_{j=1}^2\!\left[2(w_{j,r}^2 - u_{j,r}^2) + \frac{u_{j,r}}{\tau_j\cos\alpha_j - u_{j,b}}(2 w_{j,b}^2 + r_j)\right]_{\varepsilon=0}.
+\label{eq:s6_beta}
+\end{align}
+In the classical 1e limit ($r\to 0^+$, $w_{r0}=0$), $\beta_\varepsilon^{\mathrm{SER}}(0^+) = -\kappa_1 + 2[F_{\mathrm{SER}}(0^+)-1](\cos\alpha_{i0}-\cos\alpha_{r0})^2 = -2.1448$, noticeably softer than the naive $-\kappa_1 = -3.1731$ projection because the compensating transverse birth velocity acts as an effective increase in ionization potential.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/figS3_ellipticity_sm.pdf}
+\caption{Weak-ellipticity two-electron DER caustic shifts and tunneling yield suppression in helium at $\lambda=400\,$nm across $\varepsilon\in[0,0.25]$ for $I_1 = 0.90\times 10^{15}\,\mathrm{W/cm}^2$ and $I_2 = 2.00\times 10^{15}\,\mathrm{W/cm}^2$. (a) Exact 7D-to-3$\times$3 complex caustic redshift (markers) versus closed-form quadratic prediction $\beta_\varepsilon U_p \varepsilon^2$ from Eq.~\eqref{eq:s6_beta} (lines). (b) Time-origin-invariant caustic tunneling weight $Y(\varepsilon)/Y(0) = \exp[-2(\operatorname{Im}\Phi_c^{\mathrm{inv}}(\varepsilon)-\operatorname{Im}\Phi_c^{\mathrm{inv}}(0))]$ showing rapid Gaussian-like ellipticity decay; dotted line marks $50\%$ half-width $\varepsilon_{1/2}$.}
+\label{fig:s3}
+\end{figure*}
+
+Table~\ref{tab:s7} and Figs.~\ref{fig:s3}(a) and \ref{fig:s3}(b) compare the exact 7D-to-3$\times$3 numerical caustic solver across $\varepsilon\in[0,0.25]$ against Eq.~\eqref{eq:s6_beta} for helium at $400\,$nm ($I=0.90, 1.50, 2.00\times 10^{15}\,\mathrm{W/cm}^2$). Across all nine $(I,\text{family})$ scans, the small-$\varepsilon$ relative discrepancy between the exact solver and Eq.~\eqref{eq:s6_beta} is $\le 3.27\times 10^{-5}$. Concurrently, the strictly time-origin-invariant tunneling weight $Y(\varepsilon)/Y(0) = \exp[-2(\operatorname{Im}\Phi_c^{\mathrm{inv}}(\varepsilon)-\operatorname{Im}\Phi_c^{\mathrm{inv}}(0))] \simeq \exp(-\alpha_{\mathrm{DER}}\varepsilon^2)$ [defined in Eq.~\eqref{eq:s5_phiinv}] exhibits severe Gaussian-like suppression with $\alpha_{\mathrm{DER}} = 78.6\text{--}121.9$ and half-widths $\varepsilon_{1/2} = 0.075\text{--}0.094$, steepest for $(1+1)$ and softest for $(1+2)$, setting the exact semiclassical baseline for elliptical-polarization DER spectroscopy.
+
+\begin{table*}[t]
+\caption{Weak-ellipticity two-electron caustic shift coefficient $\beta_\varepsilon$ [Eq.~\eqref{eq:s6_beta}], exact 7D-to-3$\times$3 small-$\varepsilon$ relative error ($\varepsilon=0.005$), redshift at $\varepsilon=0.25$, Gaussian-like ellipticity decay constant $\alpha_{\mathrm{DER}}$, and half-width $\varepsilon_{1/2}$ in helium ($\lambda=400\,$nm).}
+\label{tab:s7}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Intensity ($10^{15}\,\mathrm{W/cm}^2$) & Family & $\operatorname{Re}\beta_\varepsilon$ ($U_p/\varepsilon^2$) & Rel.\ err.\ ($\varepsilon=0.005$) & Shift at $\varepsilon=0.25$ (eV) & $\alpha_{\mathrm{DER}}$ & $\varepsilon_{1/2}$ \\
+\colrule
+$0.90$ ($U_p=13.42\,$eV) & $1+1$ & $-4.2748$ & $3.27\times 10^{-5}$ & $-3.31$ & $94.1$ & $0.086$ \\
+$0.90$ & $1+2$ & $-3.9567$ & $2.73\times 10^{-5}$ & $-3.10$ & $78.6$ & $0.094$ \\
+$0.90$ & $1+3$ & $-4.2472$ & $3.00\times 10^{-5}$ & $-3.31$ & $85.6$ & $0.090$ \\
+$1.50$ ($U_p=22.41\,$eV) & $1+1$ & $-4.2495$ & $3.23\times 10^{-5}$ & $-5.50$ & $110.3$ & $0.079$ \\
+$1.50$ & $1+2$ & $-3.8901$ & $2.74\times 10^{-5}$ & $-5.10$ & $90.4$ & $0.088$ \\
+$1.50$ & $1+3$ & $-4.2268$ & $2.97\times 10^{-5}$ & $-5.50$ & $99.5$ & $0.083$ \\
+$2.00$ ($U_p=29.88\,$eV) & $1+1$ & $-4.2463$ & $3.21\times 10^{-5}$ & $-7.33$ & $121.9$ & $0.075$ \\
+$2.00$ & $1+2$ & $-3.8680$ & $2.74\times 10^{-5}$ & $-6.75$ & $99.0$ & $0.084$ \\
+$2.00$ & $1+3$ & $-4.2246$ & $2.96\times 10^{-5}$ & $-7.34$ & $109.5$ & $0.080$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\bibliography{refs}
+
+\end{document}
