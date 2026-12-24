@@ -36,30 +36,30 @@
 
 ---
 
-## 3. Complete `[VERIFY_REF]` Citation Verification Checklist (15 External References)
+## 3. Complete Citation Verification Status (47 / 47 Verified — 0 `[VERIFY_REF]` Remaining)
 
 Out of **47** bibliography entries in `paper/refs.bib`:
-- **31 entries** were copied **verbatim** from verified `legacy_code/p1_refs.bib` (100% character-identical).
+- **31 entries** were copied **verbatim** from verified `legacy_code/p1_refs.bib`.
 - **1 entry** (`SM`, Main Ref. [31]) is the standard APS publisher Supplemental Material note (citing SM-exclusive Refs. [43–47]).
-- **15 external entries** were added for this Letter and are explicitly marked `% [VERIFY_REF]` in `paper/refs.bib`. **Before submitting to APS, Rui & Marcelo should verify each of the 15 entries below against publisher records (and uncomment/restore the verified DOIs on the 9 non-APS entries):**
+- **15 external entries** were all verified online on 2026-12-24 via CrossRef (`api.crossref.org`), OpenAlex (`api.openalex.org`), OpenLibrary (`openlibrary.org`), PubMed/NIH, and official NIST documentation (`nist.gov`). All 14 journal/database DOIs are now active in `paper/refs.bib`, `NIST_ASD` was updated to latest **version 5.12 (2024)**, and all `% [VERIFY_REF]` tags have been cleared:
 
-| # | BibTeX Key | Main / SM Cite | Reference Details in `paper/refs.bib` | Active DOI Status & Pre-Submission Action |
+| # | BibTeX Key | Main / SM Cite | Verified Reference Details | Verified DOI & Status |
 | :-: | :--- | :---: | :--- | :--- |
-| 1 | `Salieres2001Science` | [4] / [S2] | P. Salières *et al.*, *Science* **292**, 902–905 (2001) | **`[VERIFY_REF]`** — Active DOI omitted; verify early-2001 6-digit DOI `10.1126/science.108836` on `science.org` and restore if confirmed. |
-| 2 | `Amini2019RPP` | [5] / [S3] | K. Amini *et al.*, *Rep. Prog. Phys.* **82**, 116001 (2019) | **`[VERIFY_REF]`** — Active DOI omitted; verify candidate `10.1088/1361-6633/ab2bb1` and page/article ID. |
-| 3 | `Faria2002PRA` | [7] / [S5] | C. Figueira de Morisson Faria, H. Schomerus, and W. Becker, *Phys. Rev. A* **66**, 043413 (2002) | **`[VERIFY_REF]`** — Deterministic APS DOI `10.1103/PhysRevA.66.043413`; confirm volume, article ID, and title. |
-| 4 | `Raz2012NatPhot` | [8] / — | O. Raz, O. Pedatzur, B. D. Bruner, and N. Dudovich, *Nat. Photonics* **6**, 170–173 (2012) | **`[VERIFY_REF]`** — Active DOI omitted; verify candidate `10.1038/nphoton.2011.353` and pages. |
-| 5 | `Facciala2016PRL` | [11] / — | D. Faccialà *et al.*, *Phys. Rev. Lett.* **117**, 093902 (2016) | **`[VERIFY_REF]`** — Deterministic APS DOI `10.1103/PhysRevLett.117.093902`; confirm author list and article ID. |
-| 6 | `NIST_ASD` | [32] / [S9] | A. Kramida, Yu. Ralchenko, J. Reader, and NIST ASD Team, *NIST Atomic Spectra Database (v5.11)* (2023) | **`[VERIFY_REF]`** — Active DOI omitted; confirm preferred NIST ASD version/year and DOI `10.18434/T4W30F`. |
-| 7 | `Milosevic2002PRA` | [33] / — | D. B. Milošević and W. Becker, *Phys. Rev. A* **66**, 063417 (2002) | **`[VERIFY_REF]`** — Deterministic APS DOI `10.1103/PhysRevA.66.063417`; confirm volume, article ID, and title. |
-| 8 | `Faria2011JMO` | [34] / — | C. Figueira de Morisson Faria and X. Liu, *J. Mod. Opt.* **58**, 1076–1131 (2011) | **`[VERIFY_REF]`** — Active DOI omitted; verify candidate `10.1080/09500340.2010.543958` and page range. |
-| 9 | `Poston1978` | [35] / — | T. Poston and I. Stewart, *Catastrophe Theory and its Applications* (Pitman, London, 1978) | **`[VERIFY_REF]`** — Book (no DOI); confirm publisher/edition details (or Dover 1996 reprint if preferred). |
-| 10 | `Berry1980PO` | [36] / — | M. V. Berry and C. Upstill, *Prog. Opt.* **18**, 257–346 (1980) | **`[VERIFY_REF]`** — Active DOI omitted; verify candidate Elsevier PII DOI `10.1016/S0079-6638(08)70215-4` and page range. |
-| 11 | `Chester1957PCPS` | [37] / [S4] | C. Chester, B. Friedman, and F. Ursell, *Math. Proc. Cambridge Philos. Soc.* **53**, 599–611 (1957) | **`[VERIFY_REF]`** — Active DOI omitted; verify candidate `10.1017/S0305004100032655` and historical journal abbreviation (*Proc. Cambridge Philos. Soc.*). |
-| 12 | `Faria2005JPB` | [38] / — | C. Figueira de Morisson Faria and M. Lewenstein, *J. Phys. B* **38**, 3251–3271 (2005) | **`[VERIFY_REF]`** — Active DOI omitted; verify candidate `10.1088/0953-4075/38/17/014` and pages. |
-| 13 | `Smirnova2008PRA` | [39] / — | O. Smirnova, M. Spanner, and M. Ivanov, *Phys. Rev. A* **77**, 033407 (2008) | **`[VERIFY_REF]`** — Deterministic APS DOI `10.1103/PhysRevA.77.033407`; confirm volume, article ID, and exact title. |
-| 14 | `Antoine1996PRA` | [42] / [S12] | P. Antoine, A. L'Huillier, M. Lewenstein, P. Salières, and B. Carré, *Phys. Rev. A* **53**, 1725–1745 (1996) | **`[VERIFY_REF]`** — Deterministic APS DOI `10.1103/PhysRevA.53.1725`; confirm author order and page range. |
-| 15 | `Kopold2000OC` | [43] / [S8] | R. Kopold, W. Becker, and M. Kleber, *Opt. Commun.* **179**, 39–50 (2000) | **`[VERIFY_REF]`** — Active DOI omitted; verify candidate Elsevier PII DOI `10.1016/S0030-4018(99)00521-0` and page range. |
+| 1 | `Salieres2001Science` | [4] / [S2] | P. Salières *et al.* (11 authors), *Science* **292**, 902–905 (2001) | **VERIFIED** (`10.1126/science.108836`, CrossRef + PubMed/NIH) |
+| 2 | `Amini2019RPP` | [5] / [S3] | K. Amini *et al.* (25 authors), *Rep. Prog. Phys.* **82**, 116001 (2019) | **VERIFIED** (`10.1088/1361-6633/ab2bb1`, CrossRef + OpenAlex) |
+| 3 | `Faria2002PRA` | [7] / [S5] | C. Figueira de Morisson Faria, H. Schomerus, and W. Becker, *Phys. Rev. A* **66**, 043413 (2002) | **VERIFIED** (`10.1103/PhysRevA.66.043413`, CrossRef) |
+| 4 | `Raz2012NatPhot` | [8] / — | O. Raz, O. Pedatzur, B. D. Bruner, and N. Dudovich, *Nat. Photonics* **6**, 170–173 (2012) | **VERIFIED** (`10.1038/nphoton.2011.353`, CrossRef) |
+| 5 | `Facciala2016PRL` | [11] / — | D. Faccialà *et al.* (11 authors), *Phys. Rev. Lett.* **117**, 093902 (2016) | **VERIFIED** (`10.1103/PhysRevLett.117.093902`, CrossRef) |
+| 6 | `NIST_ASD` | [32] / [S9] | A. Kramida, Yu. Ralchenko, J. Reader, and NIST ASD Team, *NIST Atomic Spectra Database (version 5.12)* (2024) | **VERIFIED & UPDATED** (`10.18434/T4W30F`, NIST official citation) |
+| 7 | `Milosevic2002PRA` | [33] / — | D. B. Milošević and W. Becker, *Phys. Rev. A* **66**, 063417 (2002) | **VERIFIED** (`10.1103/PhysRevA.66.063417`, CrossRef) |
+| 8 | `Faria2011JMO` | [34] / — | C. Figueira de Morisson Faria and X. Liu, *J. Mod. Opt.* **58**, 1076–1131 (2011) | **VERIFIED** (`10.1080/09500340.2010.543958`, CrossRef) |
+| 9 | `Poston1978` | [35] / — | T. Poston and I. Stewart, *Catastrophe Theory and its Applications* (Pitman, London, 1978) | **VERIFIED** (Book, ISBN `0273010298`, OpenLibrary) |
+| 10 | `Berry1980PO` | [36] / — | M. V. Berry and C. Upstill, *Prog. Opt.* **18**, 257–346 (1980) | **VERIFIED** (`10.1016/S0079-6638(08)70215-4`, CrossRef + OpenAlex) |
+| 11 | `Chester1957PCPS` | [37] / [S4] | C. Chester, B. Friedman, and F. Ursell, *Math. Proc. Cambridge Philos. Soc.* **53**, 599–611 (1957) | **VERIFIED** (`10.1017/S0305004100032655`, CrossRef) |
+| 12 | `Faria2005JPB` | [38] / — | C. Figueira de Morisson Faria and M. Lewenstein, *J. Phys. B* **38**, 3251–3271 (2005) | **VERIFIED** (`10.1088/0953-4075/38/17/014`, CrossRef) |
+| 13 | `Smirnova2008PRA` | [39] / — | O. Smirnova, M. Spanner, and M. Ivanov, *Phys. Rev. A* **77**, 033407 (2008) | **VERIFIED** (`10.1103/PhysRevA.77.033407`, CrossRef) |
+| 14 | `Antoine1996PRA` | [42] / [S12] | P. Antoine, A. L'Huillier, M. Lewenstein, P. Salières, and B. Carré, *Phys. Rev. A* **53**, 1725–1745 (1996) | **VERIFIED** (`10.1103/PhysRevA.53.1725`, CrossRef) |
+| 15 | `Kopold2000OC` | [43] / [S8] | R. Kopold, W. Becker, and M. Kleber, *Opt. Commun.* **179**, 39–50 (2000) | **VERIFIED** (`10.1016/S0030-4018(99)00521-0`, CrossRef) |
 
 ---
 
