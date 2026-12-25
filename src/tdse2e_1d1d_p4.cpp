@@ -24,7 +24,7 @@ struct Config1d2e {
   double dx = 0.25;
   double Z = 2.0;
   double a2 = 0.50;         // nucleus-electron soft parameter squared: Z / sqrt(x^2 + a2) -> -2.0 a.u. for He+
-  double b2 = 0.329;        // e-e soft parameter squared: 1 / sqrt((x1-x2)^2 + b2)
+  double b2 = 0.328;        // e-e soft parameter squared: 1 / sqrt((x1-x2)^2 + b2)
   double imag_width = 12.0; // absorber region width at |x| > Xmax - W
   double imag_vmax = 10.0;
   int imag_order = 8;
@@ -769,6 +769,15 @@ int main(int argc, char** argv) {
     else if (arg == "--schmidt-csv") cfg.schmidt_csv = need_val(arg);
     else if (arg == "--trace-csv") trace_csv = need_val(arg);
     else if (arg == "--sample-every") sample_every = static_cast<std::size_t>(std::stoul(need_val(arg)));
+    else if (arg == "--help" || arg == "-h") {
+      std::cout << "tdse2e_1d1d (Project 4 1D+1D 2e TDSE solver)\n"
+                << "Defaults: --Nx " << cfg.Nx << " --dx " << cfg.dx
+                << " --Z " << cfg.Z << " --a2 " << cfg.a2 << " --b2 " << cfg.b2
+                << " --vee-scale " << cfg.vee_scale << " --pulse " << cfg.pulse_shape
+                << " --omega " << cfg.omega << " --E0 " << cfg.E0
+                << " --cycles " << cfg.n_cycles << " --dt " << cfg.dt << "\n";
+      return 0;
+    }
     else { std::cerr << "Unknown arg: " << arg << "\n"; return 2; }
   }
 

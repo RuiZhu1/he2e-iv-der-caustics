@@ -9,7 +9,8 @@ FIGURES := \
 	figures/fig4_pulse_shapes.pdf \
 	figures/figS1_ser_benchmark.pdf \
 	figures/figS2_species_and_conv.pdf \
-	figures/figS3_ellipticity_sm.pdf
+	figures/figS3_ellipticity_sm.pdf \
+	figures/figS4_zerg_deep_controls.pdf
 
 .PHONY: all figures clean
 
