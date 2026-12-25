@@ -674,9 +674,21 @@ def main():
             f"gt1pt={len(overfull_gt1)} (max={max(overfull_gt1) if overfull_gt1 else 0.0:.2f} pt; total_overfull={len(overfull_all)})",
         )
 
-        undef_pat = r"(?:Warning:.*(?:undefined|empty link|Float too large|float is stuck|Token not allowed|multiply[- ]defined)|There were undefined)"
-        undef = re.findall(undef_pat, log_txt, flags=re.I)
-        check(f"{lbl} log: zero undefined refs/citations/float/hyperref warnings", len(undef) == 0, f"warnings={undef[:5]}")
+        undef_pat = r"(?:^(?:LaTeX|Package \S+|Class \S+)\s+Warning:.*|There were undefined.*)"
+        undef = re.findall(undef_pat, log_txt, flags=re.I | re.M)
+        check(
+            f"{lbl} log: zero LaTeX/Package/Class warnings (incl. nameref/refs/floats/hyperref)",
+            len(undef) == 0,
+            f"warnings={undef[:5]}",
+        )
+
+        underfull_all = re.findall(r"Underfull \\hbox \(badness (\d+)\)", log_txt)
+        underfull_10k = [int(b) for b in underfull_all if int(b) >= 10000]
+        check(
+            f"{lbl} log: zero Underfull \\hbox (badness 10000)",
+            len(underfull_10k) == 0,
+            f"badness10000={len(underfull_10k)} (total_underfull={len(underfull_all)})",
+        )
 
         bib_errs = re.findall(r"(?:Warning--I didn't find a database entry|error message|Illegal, another)", blg_txt)
         check(f"{lbl} BibTeX (.blg): zero missing keys or errors", len(bib_errs) == 0, f"issues={bib_errs[:5]}")
@@ -725,10 +737,16 @@ def main():
         tab_labels = [t["label"] for t in tabs if t["label"]]
 
         ok_f, msg_f = check_monotonic_labels(prose, fig_labels, f"{lbl} figures")
-        check(f"{lbl}: strict monotonic whole-figure citation order", ok_f, msg_f)
+        check(f"{lbl}: strict monotonic whole-figure citation order (prose)", ok_f, msg_f)
+
+        ok_fc, msg_fc = check_monotonic_labels(body, fig_labels, f"{lbl} figures (incl. captions)")
+        check(f"{lbl}: strict monotonic whole-figure citation order (incl. captions)", ok_fc, msg_fc)
 
         ok_t, msg_t = check_monotonic_labels(prose, tab_labels, f"{lbl} tables")
-        check(f"{lbl}: strict monotonic table citation order", ok_t, msg_t)
+        check(f"{lbl}: strict monotonic table citation order (prose)", ok_t, msg_t)
+
+        ok_tc, msg_tc = check_monotonic_labels(body, tab_labels, f"{lbl} tables (incl. captions)")
+        check(f"{lbl}: strict monotonic table citation order (incl. captions)", ok_tc, msg_tc)
 
         # Subpanels for every multipanel figure
         for f in figs:
@@ -769,8 +787,20 @@ def main():
                 gp = resolve_graphic_path(g["path"])
                 all_included_figs.append((doc_lbl, f["env"], g["opts"], gp))
 
-    check("Main Text includes >= 4 vector figures", sum(1 for d, _, _, _ in all_included_figs if d == "Main") >= 4,
-          f"main_figs={sum(1 for d, _, _, _ in all_included_figs if d == 'Main')}, sm_figs={sum(1 for d, _, _, _ in all_included_figs if d == 'SM')}")
+    main_fig_cnt = sum(1 for d, _, _, _ in all_included_figs if d == "Main")
+    sm_fig_cnt = sum(1 for d, _, _, _ in all_included_figs if d == "SM")
+    check("Main Text includes >= 4 vector figures", main_fig_cnt >= 4, f"main_figs={main_fig_cnt}")
+    sm_fig_names = [gp.name for d, _, _, gp in all_included_figs if d == "SM"]
+    check(
+        "Supplemental Material includes >= 4 vector figures (incl. figS4_zerg_deep_controls.pdf)",
+        sm_fig_cnt >= 4 and "figS4_zerg_deep_controls.pdf" in sm_fig_names,
+        f"sm_figs={sm_fig_cnt} ({sm_fig_names})",
+    )
+    makefile_path = PAPER / "Makefile"
+    if makefile_path.exists():
+        mk_txt = makefile_path.read_text()
+        missing_mk = [gp.name for _, _, _, gp in all_included_figs if gp.name not in mk_txt]
+        check("paper/Makefile FIGURES includes all included vector figures", len(missing_mk) == 0, f"missing={missing_mk}")
 
     for doc_lbl, env, opts, gp in all_included_figs:
         fname = gp.name
@@ -800,19 +830,23 @@ def main():
         ]
         check(f"Zero text clipping / canvas overhang: {fname}", len(clipped) == 0, f"clipped={clipped[:5]}")
 
-        # Print-legible font thresholds on actual printed width
+        # Print-legible font thresholds on actual printed width AND standard APS 2-col width (6.69 in)
         print_w_in = estimate_print_width_in(env, opts)
+        aps_w_in = min(print_w_in, 6.69) if env.endswith("*") else print_w_in
         finfo = inspect_figure_fonts(gp, print_w_in)
-        # Thresholds: printed panel letters >= 8.5 pt (e.g. >= 14 pt on 10 in canvas scaled to 6.69 in -> 9.37 pt),
-        # printed non-subscript text (ticks/legends/axis labels) >= 6.0 pt (10 pt on 10 in -> 6.69 pt).
-        panel_ok = (len(panels) == 0) or (finfo["min_panel_printed_pt"] >= 8.5)
-        text_ok = finfo["min_text_printed_pt"] >= 6.0
+        scale_aps = aps_w_in / finfo["fig_w_in"] if finfo["fig_w_in"] > 0 else 1.0
+        panel_aps_pt = finfo["min_panel_canvas_pt"] * scale_aps
+        text_aps_pt = finfo["min_text_canvas_pt"] * scale_aps
+        # Strict thresholds (TDSE-M5): printed panel letters >= 10.0 pt at print_w_in (>= 9.5 pt @ 6.69 in),
+        # printed non-subscript base text (ticks/legends/axis labels) >= 7.5 pt at both print_w_in and 6.69 in.
+        panel_ok = (len(panels) == 0) or (finfo["min_panel_printed_pt"] >= 10.0 and panel_aps_pt >= 9.5)
+        text_ok = finfo["min_text_printed_pt"] >= 7.5 and text_aps_pt >= 7.5
         check(
-            f"Print-legible font sizes ({doc_lbl}, {print_w_in:.2f} in): {fname}",
+            f"Print-legible font sizes ({doc_lbl}, {print_w_in:.2f} / {aps_w_in:.2f} in): {fname}",
             panel_ok and text_ok,
-            f"canvas={finfo['fig_w_in']:.2f}x{finfo['fig_h_in']:.2f}in, scale={finfo['scale']:.2f}, "
-            f"panel={finfo['min_panel_canvas_pt']:.1f}->{finfo['min_panel_printed_pt']:.1f}pt, "
-            f"min_txt={finfo['min_text_canvas_pt']:.1f}->{finfo['min_text_printed_pt']:.1f}pt ('{finfo['min_text_sample']}')",
+            f"canvas={finfo['fig_w_in']:.2f}x{finfo['fig_h_in']:.2f}in, scale={finfo['scale']:.2f}/{scale_aps:.2f}, "
+            f"panel={finfo['min_panel_canvas_pt']:.1f}->{finfo['min_panel_printed_pt']:.1f}/{panel_aps_pt:.1f}pt, "
+            f"min_txt={finfo['min_text_canvas_pt']:.1f}->{finfo['min_text_printed_pt']:.2f}/{text_aps_pt:.2f}pt ('{finfo['min_text_sample']}')",
         )
 
     # 8. BibTeX integrity & legacy_code/p1_refs.bib cross-check
